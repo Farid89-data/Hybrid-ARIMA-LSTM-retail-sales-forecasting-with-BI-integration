@@ -1,0 +1,6 @@
+# POST-AUDIT EXPLORATORY: origin bootstrap summary, m5
+# Not confirmatory. The saved test set was examined before these analyses.
+comparator,n_origins,mean_diff_mase,bootstrap_ci_low_95,bootstrap_ci_high_95,median_diff_mase,bootstrap_reps,primary_better_origins,primary_worse_origins,tied_origins,sign_test_p_two_sided
+arima,14,-0.09244508255197177,-0.1274354940434289,-0.06021853687152898,-0.07075650685709067,10000,14,0,0,0.0001220703125
+ffnn,14,-0.11779151667708829,-0.14779889900695556,-0.08442896508126797,-0.12767687760482882,10000,13,1,0,0.0018310546875
+lstm,14,-0.3354932808188978,-0.4369042423667705,-0.23764070758913197,-0.34401958380558173,10000,14,0,0,0.0001220703125

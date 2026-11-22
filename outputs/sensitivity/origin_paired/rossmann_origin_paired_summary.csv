@@ -1,0 +1,6 @@
+# POST-AUDIT EXPLORATORY: origin bootstrap summary, rossmann
+# Not confirmatory. The saved test set was examined before these analyses.
+comparator,n_origins,mean_diff_mase,bootstrap_ci_low_95,bootstrap_ci_high_95,median_diff_mase,bootstrap_reps,primary_better_origins,primary_worse_origins,tied_origins,sign_test_p_two_sided
+arima,7,-0.03941619733535396,-0.06747220991817955,-0.009947493578683702,-0.03752414270457671,10000,5,2,0,0.453125
+ffnn,7,-0.006609372837349208,-0.029302056898538716,0.015097332997621457,-0.009175361732041032,10000,4,3,0,1.0
+lstm,7,-0.04274732985398113,-0.0666177628740483,-0.02270192232256592,-0.029332666869971602,10000,7,0,0,0.015625
