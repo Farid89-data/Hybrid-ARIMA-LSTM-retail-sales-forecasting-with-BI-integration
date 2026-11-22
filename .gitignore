@@ -33,6 +33,8 @@ outputs/state/
 dashboard/data/fact_actuals.csv
 dashboard/data/fact_forecast.csv
 dashboard/Dashboard_screenshots.pdf
+# POST-AUDIT export folder: holds the same Kaggle-derived sales data (regenerate with scripts/export_dashboard.py --out)
+dashboard/data_planning_fix/
 outputs/forecasts/
 outputs/archive/*/*.csv.gz
 

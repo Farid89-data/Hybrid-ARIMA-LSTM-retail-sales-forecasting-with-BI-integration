@@ -1,9 +1,107 @@
-"""Acceptance values written for the dashboard test plan (D07)."""
+"""Acceptance values written for the dashboard test plan (D07).
+
+POST-AUDIT (A06/A08/A31): planning totals are one row per model; no combined total across models
+or seed labels may appear in an export.
+"""
+
+from pathlib import Path
 
 import pandas as pd
 import pytest
 
-from src.export_powerbi import acceptance_values, build_dim_date
+from src.export_powerbi import (
+    PLANNING_COLUMNS,
+    acceptance_values,
+    assert_no_combined_total,
+    build_dim_date,
+    planning_totals,
+)
+
+
+def planning_frame():
+    # Two models: "arima" (1 seed, seed label 0) and "ffnn" (2 seeds, labels 1 and 2).
+    rows = [
+        # model, seed, series, actual, forecast, lower, upper
+        ("arima", 0, "M5|A", 100.0, 90.0, 80.0, 110.0),
+        ("arima", 0, "M5|A", 50.0, 60.0, 40.0, 55.0),
+        ("ffnn", 1, "M5|A", 100.0, 95.0, 85.0, 105.0),
+        ("ffnn", 1, "M5|A", 50.0, 52.0, 45.0, 51.0),
+        ("ffnn", 2, "M5|A", 100.0, 97.0, 90.0, 99.0),
+        ("ffnn", 2, "M5|A", 50.0, 49.0, 40.0, 53.0),
+    ]
+    return pd.DataFrame(rows, columns=["model", "seed", "series_key", "actual", "forecast", "lower", "upper"])
+
+
+def test_planning_totals_one_row_per_model():
+    t = planning_totals(planning_frame(), "M5")
+    assert list(t.columns) == PLANNING_COLUMNS
+    assert sorted(t["model"]) == ["arima", "ffnn"]
+    assert t["model"].is_unique
+    assert set(t["dataset"]) == {"M5"}
+
+
+def test_each_per_model_total_equals_that_models_rows_over_its_seeds():
+    f = planning_frame()
+    t = planning_totals(f, "M5").set_index("model")
+    for model, g in f.groupby("model"):
+        n = g["seed"].nunique()
+        assert t.loc[model, "n_seeds"] == n
+        assert t.loc[model, "forecast_sales_scored"] == pytest.approx(g["forecast"].sum() / n)
+        assert t.loc[model, "actual_sales_scored"] == pytest.approx(g["actual"].sum() / n)
+        assert t.loc[model, "stockout_risk_days"] == pytest.approx((g["actual"] > g["upper"]).sum() / n)
+        assert t.loc[model, "overstock_risk_days"] == pytest.approx((g["actual"] < g["lower"]).sum() / n)
+
+
+def test_combined_total_across_models_is_absent_from_output():
+    t = planning_totals(planning_frame(), "M5")
+    assert_no_combined_total(t)  # per-model table passes
+    combined = pd.concat([t, pd.DataFrame([{"dataset": "M5", "model": "All models"}])], ignore_index=True)
+    with pytest.raises(ValueError, match="combined"):
+        assert_no_combined_total(combined)
+
+
+def test_combined_total_across_seed_labels_is_rejected():
+    # Same model listed twice in one dataset (for example, one row per seed label) must fail.
+    t = planning_totals(planning_frame(), "M5")
+    doubled = pd.concat([t, t.iloc[[1]]], ignore_index=True)
+    with pytest.raises(ValueError, match="more than one row"):
+        assert_no_combined_total(doubled)
+
+
+def test_old_all_model_total_is_not_any_model_value():
+    # The defect (A06): sum over all models divided by the number of seed labels (6 here: 0,1,2).
+    f = planning_frame()
+    old_total = f["forecast"].sum() / f["seed"].nunique()
+    t = planning_totals(f, "M5")
+    assert old_total not in set(t["forecast_sales_scored"].round(9))
+
+
+def test_export_csv_written_by_planning_table_has_no_combined_label(tmp_path):
+    t = planning_totals(planning_frame(), "M5")
+    path = tmp_path / "planning_totals.csv"
+    t.to_csv(path, index=False)
+    written = pd.read_csv(path)
+    assert_no_combined_total(written)
+    assert not written["model"].str.lower().isin(["all", "all models", "combined", "total"]).any()
+
+
+def test_post_fix_export_file_has_no_combined_total_when_present():
+    # Checks the real export written by scripts/export_dashboard.py --out (skipped if not yet run).
+    from src import config
+    path = config.CODE_DIR / "dashboard" / "data_planning_fix" / "planning_totals.csv"
+    if not path.exists():
+        pytest.skip("post-fix export not generated yet")
+    written = pd.read_csv(path)
+    assert_no_combined_total(written)
+    assert set(written["model"]) == {"snaive", "arima", "ets", "ffnn", "lstm", "hyb_d", "hyb_ms", "hyb_z"}
+    assert set(written["dataset"]) == {"M5", "Rossmann"}
+
+
+def test_per_model_safety_stock_matches_bounds():
+    t = planning_totals(planning_frame(), "M5").set_index("model")
+    f = planning_frame()
+    g = f[f["model"] == "arima"]
+    assert t.loc["arima", "safety_stock_proxy"] == pytest.approx((g["upper"].sum() - g["forecast"].sum()))
 
 
 def frame():
