@@ -5,8 +5,8 @@
 | Field | Value |
 |---|---|
 | Project | A Hybrid ARIMA-LSTM Framework for Retail Sales Forecasting with Business Intelligence Integration (COM7014) |
-| Current phase | **Experiments running; report drafted except result-dependent sections** |
-| Last updated | 9 November 2026 (late evening) |
+| Current phase | **Release preparation: final corrections on `audit-fixes`; final Word/PDF build waits for Farid's answers (release/MANIFEST.md)** |
+| Last updated | 23 November 2026 |
 
 ## Identity
 
@@ -32,33 +32,33 @@ Literature through scholarly APIs (OpenAlex, Crossref) with publisher verificati
 |---|---|---|
 | Data | Integrity check of all nine Kaggle files; checksums | `outputs/data_check/`; `data/checksums.sha256` |
 | Data | Prepared panels (M5: 10 stores; Rossmann: 20 sampled stores) and EDA | `outputs/interim/*_prepared.pkl`; `outputs/figures/eda_*` |
-| Literature | 47 verified journal articles (2023-2026) and 2 dataset pages; reading notes; second-pass verification | `..\Refrence\` |
-| Literature | Zotero exports: CSL-JSON, BibTeX, RIS, Zotero RDF | `..\Refrence\references.*` |
-| Code | Package `src/`, scripts, 71 unit tests (all passed on 13 Nov 2026) | `src/`, `scripts/`, `tests/` |
-| Report | Chapters 1-3 drafted and fact-checked; Chapter 4 non-result sections; appendices A-G drafted | `docbuild/chapters/` |
-| Dashboard | Data dictionary, Power Query, DAX, build guide, page specification, accessibility checklist, test plan, wireframes, star schema | `dashboard/`; `outputs/figures/dash_*` |
+| Literature | 47 verified journal articles (2023-2026) and dataset pages; 52 reference entries checked against Crossref on 23 Nov 2026 | `..\Refrence\`; `release/REFERENCE_CHECK.md` |
+| Experiments | Statistical and neural stages, both datasets, five seeds per network | `outputs/forecasts/`, `outputs/tables/`, `EXPERIMENT_LOG.csv` |
+| Evaluation | Test metrics, DM tests, intervals, cost; post-audit sensitivity analyses (exploratory) | `outputs/tables/`, `outputs/sensitivity/` |
+| Code | Package `src/`, scripts, 105 automated tests (all passed on 23 Nov 2026; count read from the JUnit file) | `src/`, `scripts/`, `tests/`, `outputs/tests/pytest_results.xml` |
+| Report | All chapters and appendices A-I in the canonical source; main body 11,900 words | `docbuild/chapters/` (git-ignored; see open issue 8) |
+| Dashboard | Built in Power BI Desktop; guard measures; DAX validation of all 16 dataset and model rows (23 Nov 2026); PDF export and page images | `..\PowerBI\` (not committed), `reports/PowerBI/Dashboard.pdf`, `outputs/figures/dashboard_p*.png` |
+| Defence deck | 30 slides (19 main, 11 backup), rebuilt 23 Nov 2026 | `..\Presentation\` |
 | Repository | requirements (pinned), environment.yml, CI workflow, LICENSE (MIT), CITATION.cff, data README | repository root |
 
-## Running / pending
+## Pending
 
 | Item | Status |
 |---|---|
-| Rossmann statistical stage | Running (checkpointed per store) |
-| Rossmann neural stage (ffnn, lstm, hyb_d, hyb_z, hyb_ms) | Pending |
-| M5 statistical and neural stages | Pending |
-| Evaluation (`scripts/run_evaluation.py`), report tables, dashboard export, notebooks | Pending results |
-| Chapter 4 results sections, Chapter 5, abstract, Appendices H and I | Pending results |
-| Word build with field update and PDF export; citation audit; QA report; viva pack | Pending |
+| Final Word build with field update, PDF export and release gate (`build_docx.py --final`) | Waits for Farid: Appendix A declaration, PENDING markers, cover text |
+| Accessibility checks A2, A3, A5, A6, A8 on the current palette | No recorded result; script in `docs/evaluation/ACCESSIBILITY_TEST_SCRIPT.md` |
 | User study | Approved, not conducted (needs real participants) |
+| Release sets and manifest | `release/` (filled after the final build) |
 
 ## Open issues for the student
 
 | # | Issue |
 |---|---|
-| 1 | Arden Harvard guide not supplied: reference format is provisional (comment in the document) |
-| 2 | Arden declaration requirements not supplied: Appendix A must be checked and completed by the student |
-| 3 | Word-count policy not supplied |
-| 4 | Title page: Student Name row added (D01); "(Project Proposal)" and "1767" are replaced only in the final build (`build_docx.py --final`) |
+| 1 | AI use: the Harvard guide (section 3.7) does not permit AI to write any part of an assignment; the records show extensive AI assistance. Written clarification from the module team is needed (audit A01) |
+| 2 | Appendix A declaration: to be approved by Farid sentence by sentence |
+| 3 | Word-count policy not supplied; the main body is kept at or under 11,900 words |
+| 4 | Title page: "(Project Proposal)" and "1767" are replaced only in the final build (`build_docx.py --final`); final assessment title to be confirmed |
 | 5 | Exception Register for pre-2023 sources not approved: no pre-2023 source is cited (SUS original source pending) |
-| 6 | Dashboard `.pbix` must be assembled in Power BI Desktop and the functional tests run |
+| 6 | Accessibility checks on the current palette not yet run |
 | 7 | LICENSE and CITATION.cff use Farid Negahbani: confirmed (identity facts, 10 November 2026) |
+| 8 | The repository is public and `docbuild/chapters/` is git-ignored; decision on version control of the dissertation sources pending |

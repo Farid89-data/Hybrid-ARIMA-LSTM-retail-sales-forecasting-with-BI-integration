@@ -1,6 +1,20 @@
 # Word and PDF release plan (PLAN ONLY, A22 to A25)
 
-Status: **plan only. Nothing has been built or exported.** Prepared 17 November 2026 from `Audit_Report/07_Issue_Tracker.md` (read-only).
+Status (23 November 2026): **in progress.** Steps 1, 3 and 6 below are done; the final build (steps 5, 7 to 11) waits for Farid's answers.
+
+| Step | State on 23 November 2026 |
+|---|---|
+| 1 Freeze inputs | Done: backup `Backup/pre_release_2026-11-23.zip` (SHA-256 in `release/MANIFEST.md`); old Word/PDF moved to `Doc/superseded/` |
+| 2 Settle content | Partly: test count, status statements, limitations and accessibility claims updated; Appendix A declaration and the 6 PENDING markers wait for Farid |
+| 3 Appendix map | Done in the source: appendices A to I; the source build has 191 REF/PAGEREF fields, all resolve |
+| 4 Statuses and counts | Done: 219,520 forecast rows, 840 metric rows, all seeds; 105 tests from the JUnit file |
+| 5 Word count and title page | Main body 11,900 words; cover text waits for Farid |
+| 6 Source checks | Done: test count consistent; caption layout passes in the build; release gate `docbuild/release_checks.py` added |
+| 7 to 9 Build, Word, PDF, verify | Not run: blocked by step 2 |
+| 10 Index and supersede | Partly: `Doc/superseded/`; release index pending |
+| 11 Promote to `Doc/` | Farid's decision after review |
+
+Original status line (17 November 2026): plan only, nothing built.
 
 ## 1. Defects to close
 
