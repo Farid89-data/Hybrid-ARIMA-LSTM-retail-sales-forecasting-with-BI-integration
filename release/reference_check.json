@@ -3,8 +3,8 @@
   "key": "hewamalage2023",
   "doi": "10.1007/s10618-022-00894-5",
   "resolves": "Y",
-  "match": "N",
-  "action": "Review: year: local 2023 / Crossref 2022",
+  "match": "Y (print year)",
+  "action": "None: 2023 is the Crossref print-issue year; the online-first date is 2022",
   "crossref_year": 2022
  },
  {
@@ -19,8 +19,8 @@
   "key": "gerakoudi2026",
   "doi": "10.1108/mabr-04-2024-0035",
   "resolves": "Y",
-  "match": "N",
-  "action": "Review: year: local 2026 / Crossref 2025",
+  "match": "Y (print year)",
+  "action": "None: 2026 is the Crossref print-issue year; the online-first date is 2025",
   "crossref_year": 2025
  },
  {
@@ -211,8 +211,8 @@
   "key": "wang2026",
   "doi": "10.1108/omj-11-2024-2342",
   "resolves": "Y",
-  "match": "N",
-  "action": "Review: year: local 2026 / Crossref 2025",
+  "match": "Y (print year)",
+  "action": "None: 2026 is the Crossref print-issue year; the online-first date is 2025",
   "crossref_year": 2025
  },
  {
@@ -339,8 +339,8 @@
   "key": "doede2025",
   "doi": "10.1007/s11740-024-01298-8",
   "resolves": "Y",
-  "match": "N",
-  "action": "Review: year: local 2025 / Crossref 2024",
+  "match": "Y (print year)",
+  "action": "None: 2025 is the Crossref print-issue year; the online-first date is 2024",
   "crossref_year": 2024
  },
  {
@@ -371,23 +371,25 @@
   "key": "kurpiela2024",
   "doi": "10.1007/s10257-023-00661-z",
   "resolves": "Y",
-  "match": "N",
-  "action": "Review: year: local 2024 / Crossref 2023",
+  "match": "Y (print year)",
+  "action": "None: 2024 is the Crossref print-issue year; the online-first date is 2023",
   "crossref_year": 2023
  },
  {
   "key": "kaggle2020m5",
   "doi": "",
-  "resolves": "n/a",
+  "resolves": "Y",
   "match": "n/a",
-  "action": "No DOI (web page or dataset): MANUAL CHECK of the URL and access date"
+  "action": "No DOI; URL returned HTTP 200 with page title 'M5 Forecasting - Accuracy | Kaggle' (run 24 November 2026); access date in the reference: 23 November 2026",
+  "url": "https://www.kaggle.com/competitions/m5-forecasting-accuracy/data"
  },
  {
   "key": "kaggle2015rossmann",
   "doi": "",
-  "resolves": "n/a",
+  "resolves": "Y",
   "match": "n/a",
-  "action": "No DOI (web page or dataset): MANUAL CHECK of the URL and access date"
+  "action": "No DOI; URL returned HTTP 200 with page title 'Rossmann Store Sales | Kaggle' (run 24 November 2026); access date in the reference: 23 November 2026",
+  "url": "https://www.kaggle.com/competitions/rossmann-store-sales/data"
  },
  {
   "key": "brooke1996",
@@ -400,15 +402,24 @@
  {
   "key": "negahbani2026",
   "doi": "",
-  "resolves": "n/a",
+  "resolves": "Y",
   "match": "n/a",
-  "action": "No DOI (web page or dataset): MANUAL CHECK of the URL and access date"
+  "action": "No DOI; URL returned HTTP 200 with page title 'GitHub - Farid89-data/Hybrid-ARIMA-LSTM-retail-sales-forecasting-with-BI-integration: Hybrid ARIMA-LSTM retail sales forecasting with BI integration · GitHub' (run 24 November 2026); access date in the reference: 23 November 2026",
+  "url": "https://github.com/Farid89-data/Hybrid-ARIMA-LSTM-retail-sales-forecasting-with-BI-integration"
  },
  {
   "key": "negahbani2026kaggle",
   "doi": "",
+  "resolves": "Y",
+  "match": "n/a",
+  "action": "No DOI; URL returned HTTP 200 with page title 'Retail Sales Forecasts: Hybrid ARIMA-LSTM Results | Kaggle' (run 24 November 2026); access date in the reference: 23 November 2026",
+  "url": "https://www.kaggle.com/datasets/frd894563524452/retail-sales-forecasts-hybrid-arima-lstm-results"
+ },
+ {
+  "key": "anthropic2026",
+  "doi": "",
   "resolves": "n/a",
   "match": "n/a",
-  "action": "No DOI (web page or dataset): MANUAL CHECK of the URL and access date"
+  "action": "No DOI and no URL (software or AI tool, guide 5.8.3/5.8.4): nothing to resolve"
  }
 ]

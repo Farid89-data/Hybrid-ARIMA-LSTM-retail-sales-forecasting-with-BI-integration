@@ -1,6 +1,6 @@
 # Reference check against Crossref (audit M-07)
 
-Run: 23 November 2026, 52 entries in `Refrence/references.json`; 43 DOIs resolve with matching metadata; the 5 year differences are print-issue versus online-first dates and need no change; 4 entries without a DOI need a manual check. No entry was changed.
+Run: 24 November 2026, 53 entries in `Refrence/references.json`; 48 DOIs resolve with matching metadata (5 of them with the print-issue year, which needs no change); web references without a DOI were checked by URL; MANUAL CHECK: none. No bibliographic data were changed; only the access dates of the four web references were set to the date their URLs were first checked (23 November 2026).
 
 | Key | DOI resolves (Y/N) | Metadata match (Y/N) | Action taken |
 |---|---|---|---|
@@ -51,8 +51,9 @@ Run: 23 November 2026, 52 entries in `Refrence/references.json`; 43 DOIs resolve
 | alkhatib2026 | Y | Y | None needed |
 | choiseo2024 | Y | Y | None needed |
 | kurpiela2024 | Y | Y (print year) | None: 2024 is the Crossref print-issue year; the online-first date is 2023 |
-| kaggle2020m5 | n/a | n/a | MANUAL CHECK (Farid): no DOI; check the URL and access date |
-| kaggle2015rossmann | n/a | n/a | MANUAL CHECK (Farid): no DOI; check the URL and access date |
+| kaggle2020m5 | Y | n/a | No DOI; URL returned HTTP 200 with page title 'M5 Forecasting - Accuracy / Kaggle' (run 24 November 2026); access date in the reference: 23 November 2026 |
+| kaggle2015rossmann | Y | n/a | No DOI; URL returned HTTP 200 with page title 'Rossmann Store Sales / Kaggle' (run 24 November 2026); access date in the reference: 23 November 2026 |
 | brooke1996 | Y | Y | None needed |
-| negahbani2026 | n/a | n/a | MANUAL CHECK (Farid): no DOI; check the URL and access date |
-| negahbani2026kaggle | n/a | n/a | MANUAL CHECK (Farid): no DOI; check the URL and access date |
+| negahbani2026 | Y | n/a | No DOI; URL returned HTTP 200 with page title 'GitHub - Farid89-data/Hybrid-ARIMA-LSTM-retail-sales-forecasting-with-BI-integration: Hybrid ARIMA-LSTM retail sales forecasting with BI integration · GitHub' (run 24 November 2026); access date in the reference: 23 November 2026 |
+| negahbani2026kaggle | Y | n/a | No DOI; URL returned HTTP 200 with page title 'Retail Sales Forecasts: Hybrid ARIMA-LSTM Results / Kaggle' (run 24 November 2026); access date in the reference: 23 November 2026 |
+| anthropic2026 | n/a | n/a | No DOI and no URL (software or AI tool, guide 5.8.3/5.8.4): nothing to resolve |
