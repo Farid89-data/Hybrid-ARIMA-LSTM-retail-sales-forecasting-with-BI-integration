@@ -1,0 +1,414 @@
+[
+ {
+  "key": "hewamalage2023",
+  "doi": "10.1007/s10618-022-00894-5",
+  "resolves": "Y",
+  "match": "N",
+  "action": "Review: year: local 2023 / Crossref 2022",
+  "crossref_year": 2022
+ },
+ {
+  "key": "huang2025",
+  "doi": "10.1007/s44196-025-00930-4",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2025
+ },
+ {
+  "key": "gerakoudi2026",
+  "doi": "10.1108/mabr-04-2024-0035",
+  "resolves": "Y",
+  "match": "N",
+  "action": "Review: year: local 2026 / Crossref 2025",
+  "crossref_year": 2025
+ },
+ {
+  "key": "zanotti2026",
+  "doi": "10.1371/journal.pone.0336281",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2026
+ },
+ {
+  "key": "alsaif2026",
+  "doi": "10.3389/frai.2026.1936360",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2026
+ },
+ {
+  "key": "si2024",
+  "doi": "10.1371/journal.pone.0299164",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2024
+ },
+ {
+  "key": "siamba2023",
+  "doi": "10.1371/journal.pdig.0000084",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2023
+ },
+ {
+  "key": "du2025",
+  "doi": "10.3389/fdata.2025.1666962",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2025
+ },
+ {
+  "key": "vallejo2025",
+  "doi": "10.1371/journal.pone.0314278",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2025
+ },
+ {
+  "key": "zhang2025",
+  "doi": "10.1371/journal.pone.0319008",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2025
+ },
+ {
+  "key": "neri2025",
+  "doi": "10.3389/fcomm.2025.1605655",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2025
+ },
+ {
+  "key": "nelli2024",
+  "doi": "10.1371/journal.pone.0290923",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2024
+ },
+ {
+  "key": "canedo2024",
+  "doi": "10.1371/journal.pone.0296064",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2024
+ },
+ {
+  "key": "kim2025",
+  "doi": "10.1007/s10462-025-11223-9",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2025
+ },
+ {
+  "key": "sasse2025",
+  "doi": "10.1186/s40537-025-01193-8",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2025
+ },
+ {
+  "key": "tabbakh2024",
+  "doi": "10.1007/s43621-024-00641-4",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2024
+ },
+ {
+  "key": "schlembach2025",
+  "doi": "10.1007/s10994-024-06722-9",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2025
+ },
+ {
+  "key": "beck2025",
+  "doi": "10.1007/s10489-025-06268-w",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2025
+ },
+ {
+  "key": "duan2023",
+  "doi": "10.1038/s41598-023-36620-4",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2023
+ },
+ {
+  "key": "linardatos2023",
+  "doi": "10.1038/s41598-023-42346-0",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2023
+ },
+ {
+  "key": "milli2025",
+  "doi": "10.1038/s41598-025-27510-y",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2025
+ },
+ {
+  "key": "wan2023",
+  "doi": "10.1186/s12879-023-08864-y",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2023
+ },
+ {
+  "key": "strom2024",
+  "doi": "10.1007/s10489-024-05715-4",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2024
+ },
+ {
+  "key": "mbodila2026",
+  "doi": "10.3389/fdata.2026.1889044",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2026
+ },
+ {
+  "key": "winkler2023",
+  "doi": "10.1108/ijpdlm-12-2022-0383",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2023
+ },
+ {
+  "key": "cheong2024",
+  "doi": "10.3389/fhumd.2024.1421273",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2024
+ },
+ {
+  "key": "wang2026",
+  "doi": "10.1108/omj-11-2024-2342",
+  "resolves": "Y",
+  "match": "N",
+  "action": "Review: year: local 2026 / Crossref 2025",
+  "crossref_year": 2025
+ },
+ {
+  "key": "hammad2026",
+  "doi": "10.1371/journal.pone.0349972",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2026
+ },
+ {
+  "key": "choi2024",
+  "doi": "10.1371/journal.pone.0306782",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2024
+ },
+ {
+  "key": "ahmadov2023",
+  "doi": "10.1007/s44163-023-00085-1",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2023
+ },
+ {
+  "key": "nathan2026",
+  "doi": "10.1038/s41598-026-35197-y",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2026
+ },
+ {
+  "key": "suresh2026",
+  "doi": "10.1038/s41598-026-54836-y",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2026
+ },
+ {
+  "key": "groene2024",
+  "doi": "10.1007/s44163-023-00097-x",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2024
+ },
+ {
+  "key": "sousa2026",
+  "doi": "10.1007/s10257-026-00729-6",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2026
+ },
+ {
+  "key": "yamashita2026",
+  "doi": "10.1371/journal.pone.0344222",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2026
+ },
+ {
+  "key": "padilha2025",
+  "doi": "10.1108/rege-01-2025-0007",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2025
+ },
+ {
+  "key": "rafat2023",
+  "doi": "10.1371/journal.pone.0285668",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2023
+ },
+ {
+  "key": "nketiah2023",
+  "doi": "10.1371/journal.pone.0285713",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2023
+ },
+ {
+  "key": "robeson2023",
+  "doi": "10.1371/journal.pone.0279774",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2023
+ },
+ {
+  "key": "tetko2024",
+  "doi": "10.1186/s13321-024-00934-w",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2024
+ },
+ {
+  "key": "niako2024",
+  "doi": "10.1186/s12874-024-02448-3",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2024
+ },
+ {
+  "key": "scala2025",
+  "doi": "10.1007/s10994-025-06907-w",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2025
+ },
+ {
+  "key": "doede2025",
+  "doi": "10.1007/s11740-024-01298-8",
+  "resolves": "Y",
+  "match": "N",
+  "action": "Review: year: local 2025 / Crossref 2024",
+  "crossref_year": 2024
+ },
+ {
+  "key": "gravert2025",
+  "doi": "10.1038/s41598-025-01800-x",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2025
+ },
+ {
+  "key": "alkhatib2026",
+  "doi": "10.1038/s41598-026-46110-y",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2026
+ },
+ {
+  "key": "choiseo2024",
+  "doi": "10.1007/s11528-024-00987-6",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 2024
+ },
+ {
+  "key": "kurpiela2024",
+  "doi": "10.1007/s10257-023-00661-z",
+  "resolves": "Y",
+  "match": "N",
+  "action": "Review: year: local 2024 / Crossref 2023",
+  "crossref_year": 2023
+ },
+ {
+  "key": "kaggle2020m5",
+  "doi": "",
+  "resolves": "n/a",
+  "match": "n/a",
+  "action": "No DOI (web page or dataset): MANUAL CHECK of the URL and access date"
+ },
+ {
+  "key": "kaggle2015rossmann",
+  "doi": "",
+  "resolves": "n/a",
+  "match": "n/a",
+  "action": "No DOI (web page or dataset): MANUAL CHECK of the URL and access date"
+ },
+ {
+  "key": "brooke1996",
+  "doi": "10.1201/9781498710411-35",
+  "resolves": "Y",
+  "match": "Y",
+  "action": "None needed",
+  "crossref_year": 1996
+ },
+ {
+  "key": "negahbani2026",
+  "doi": "",
+  "resolves": "n/a",
+  "match": "n/a",
+  "action": "No DOI (web page or dataset): MANUAL CHECK of the URL and access date"
+ },
+ {
+  "key": "negahbani2026kaggle",
+  "doi": "",
+  "resolves": "n/a",
+  "match": "n/a",
+  "action": "No DOI (web page or dataset): MANUAL CHECK of the URL and access date"
+ }
+]
