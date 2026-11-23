@@ -1,24 +1,24 @@
 # Power BI .pbix status (POST-AUDIT)
 
-Checked 16 to 17 November 2026. The Power BI modeling tools (`powerbi-modeling-mcp`) are **not reachable** in this session (ToolSearch returned no match). The `.pbix` was **not opened, copied or edited**. Every step below is therefore NOT RUN — manual.
+Completed on 23 November 2026. Steps B1 to B11 were applied in Power BI Desktop and the report was re-exported (`PowerBI/Dashboard.pdf`, 23 November 2026). The `.pbix` is not in the repository.
 
-Section C of `dashboard/MEASURE_CHECKLIST.md` is not filled. No live-report value was read.
+Section C of `dashboard/MEASURE_CHECKLIST.md` records the DAX validation (all 16 dataset and model rows matched) and the values read from the PDF.
 
-Source of the DAX: `dashboard/dax_measures.md` (POST-AUDIT revision). Create the measures in a table named `_Measures`. Where a step renames a measure, delete or hide the old one after the visuals are repointed.
+Source of the DAX: `dashboard/dax_measures.md` (POST-AUDIT revision). The measures are in the table `_Measures`.
 
 | Step | Action | Status |
 |---|---|---|
-| B1 | Create `Model Scope OK`, `Planning Scope OK`, `Planning Message` | NOT RUN — manual |
-| B2 | Replace `Seeds` | NOT RUN — manual |
-| B3 | Replace `Actual Sales (scored)`, `Forecast Sales (scored)`, `Forecast Upper 95% (scored)`, `Forecast Lower 95% (scored)` (rename first to `Recorded sales (scored)` or change the display label) | NOT RUN — manual |
-| B4 | Replace `Stock-out Risk Days` and `Overstock Risk Days` | NOT RUN — manual |
-| B5 | Replace `Safety Stock Proxy` | NOT RUN — manual |
-| B6 | Add the `[Model Scope OK]` guard to pooled accuracy and interval measures | NOT RUN — manual |
-| B7 | Replace `Best Model (MASE)` | NOT RUN — manual |
-| B8 | Set model selection on every planning visual and remove unguarded planning cards | NOT RUN — manual |
-| B9 | Matrix with `dim_model[model_label]` on rows; confirm total row is blank | NOT RUN — manual |
-| B10 | Rename visual titles and axis labels | NOT RUN — manual |
-| B11 | Save the `.pbix`; keep the old file as a backup outside the repository | NOT RUN — manual |
+| B1 | Create `Model Scope OK`, `Planning Scope OK`, `Planning Message` | DONE (23 November 2026) |
+| B2 | Replace `Seeds` | DONE (23 November 2026) |
+| B3 | Replace `Actual Sales (scored)`, `Forecast Sales (scored)`, `Forecast Upper 95% (scored)`, `Forecast Lower 95% (scored)` (rename first to `Recorded sales (scored)` or change the display label) | DONE (23 November 2026) |
+| B4 | Replace `Stock-out Risk Days` and `Overstock Risk Days` | DONE (23 November 2026) |
+| B5 | Replace `Safety Stock Proxy` | DONE (23 November 2026) |
+| B6 | Add the `[Model Scope OK]` guard to pooled accuracy and interval measures | DONE (23 November 2026) |
+| B7 | Replace `Best Model (MASE)` | DONE (23 November 2026) |
+| B8 | Set model selection on every planning visual and remove unguarded planning cards | DONE (23 November 2026) |
+| B9 | Matrix with `dim_model[model_label]` on rows; confirm total row is blank | DONE (23 November 2026) |
+| B10 | Rename visual titles and axis labels | DONE (23 November 2026) |
+| B11 | Save the `.pbix`; keep the old file as a backup outside the repository | DONE (23 November 2026) |
 
 ## DAX to paste
 
@@ -151,10 +151,14 @@ RETURN
 - Per-model planning values: matrix with `dim_model[model_label]` on rows. The total row must be blank for planning measures; if it is not, the total-row setting or a measure is still unguarded.
 - Titles and axis labels: "Safety stock" becomes "Forecast buffer above point forecast"; "Stock-out risk" becomes "Days above upper 95% bound"; "Overstock risk" becomes "Days below lower 95% bound".
 
-## Re-test (for the human, after B1 to B11)
+## Re-test (done; see the checklist)
 
 Compare with `dashboard/data_planning_fix/planning_totals.csv` and `dashboard/data/acceptance_values.json`. Expected values (from the CSV, not from the live report) for M5 hyb_z: forecast sales 15,346,343.45; days above upper bound 159.6; days below lower bound 64.8. Record what the live report shows in `dashboard/MEASURE_CHECKLIST.md` section C.
 
-## Update 23 November 2026
+## Completed (23 November 2026)
 
-The route was tried again. Neither the Power BI Modeling tools nor screen-control tools were available in the session, so the `.pbix` in `PowerBI/` was not opened, copied or changed. Steps B1 to B11 remain NOT RUN — manual. Also still to do by hand, as requested: apply `dashboard/theme.json`; set the model and origin slicers to single select on the Forecast and Planning pages; set all text to at least 10 pt; save; export a new `PowerBI/Dashboard.pdf` with the same name; re-extract the page images; update Chapter 4 and Appendix F; fill in section C of `dashboard/MEASURE_CHECKLIST.md` with values read from DAX queries or from the PDF, stating which. Section C is still empty.
+- The guard measures (Model Scope OK, Planning Scope OK, Planning Message) were added and Seeds was guarded.
+- The planning measures and the pooled accuracy measures were guarded, so they are blank unless one model (and, for planning totals, one dataset) is selected.
+- The colour measures were set to the Okabe-Ito palette.
+- Titles and columns were renamed (forecast buffer, days above band, days below band).
+- The Models page origin slicer was unsynced and set to All.

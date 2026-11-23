@@ -1,8 +1,8 @@
 # Measure checklist
 
-Status: POST-AUDIT (16 November 2026). Pre-audit checklist kept in `superseded_pre_audit/MEASURE_CHECKLIST.md`.
+Status: POST-AUDIT, updated 23 November 2026 (steps B1 to B11 applied in Power BI Desktop; section C filled). Pre-audit checklist kept in `superseded_pre_audit/MEASURE_CHECKLIST.md`.
 
-Section A is the reconciliation of the pre-audit screenshot values and the Python reference values. Section B lists the DAX changes that must be applied by hand in Power BI Desktop, because the `.pbix` cannot be edited programmatically (it is git-ignored and holds the Kaggle sales data). Section C is the re-test after those changes.
+Section A is the reconciliation of the pre-audit screenshot values and the Python reference values. Section B lists the DAX changes that were applied by hand in Power BI Desktop on 23 November 2026 (the `.pbix` is git-ignored and holds the Kaggle sales data). Section C records the re-test after those changes.
 
 ## A. Reconciliation (pre-audit screenshot, kept for the record)
 
@@ -31,41 +31,60 @@ Observed values were read from the exported pages (`Dashboard_screenshots.pdf`, 
 
 Interactive tests (slicers, relationships, sort orders, drill-down) and the colour-vision and greyscale checks A2 and A3: passed (confirmed by the author). Keyboard use (A5, A6) and the high-contrast check (A8) have no recorded result. Results for the static checks (A1, A4, A5, A7) are in Appendix F of the report.
 
-## B. Manual DAX changes to apply in Power BI Desktop
+## B. DAX changes applied in Power BI Desktop (23 November 2026)
 
-Apply in `dashboard/dax_measures.md` (POST-AUDIT). Tick each step when done.
+Applied from `dashboard/dax_measures.md` (POST-AUDIT).
 
 | # | Step | Done |
 |---|---|---|
-| B1 | Create `Model Scope OK`, `Planning Scope OK`, `Planning Message` (new measures, section "Scope and seed measures"). | [ ] |
-| B2 | Replace `Seeds` with the `IF ( [Model Scope OK] = 1, DISTINCTCOUNT ( fact_forecast[seed] ) )` version. Delete the old `MAX ( 1, ... )` form. | [ ] |
-| B3 | Replace `Actual Sales (scored)`, `Forecast Sales (scored)`, `Forecast Upper 95% (scored)`, `Forecast Lower 95% (scored)` with the `[Planning Scope OK]` versions. Rename `Actual Sales (scored)` to `Recorded sales (scored)` (or keep the name and change the display label). | [ ] |
-| B4 | Replace `Stock-out Risk Days` with `Days Above Upper 95% Bound`; replace `Overstock Risk Days` with `Days Below Lower 95% Bound`. Both use `[Planning Scope OK]` and `[Seeds]`. | [ ] |
-| B5 | Replace `Safety Stock Proxy` with `Forecast Buffer above point forecast` (same formula, new name, `[Planning Scope OK]` guard). | [ ] |
-| B6 | Add `[Model Scope OK] = 1` guards to `MAE`, `RMSE`, `MAPE %`, `MASE`, `Interval Coverage %`, `Mean Interval Width`, and the store-average measures, as in the new file. | [ ] |
-| B7 | Replace `Best Model (MASE)` so that `ADDCOLUMNS` uses `CALCULATE ( [MASE (store average)] )`. | [ ] |
-| B8 | On every planning visual, set the Visual-level filter, or the page-level filter, so that a model must be selected. Remove any card or table that shows a planning measure with no model on rows or in a slicer. | [ ] |
-| B9 | Use a matrix with `dim_model[model_label]` on rows for per-model planning values. Confirm the matrix total row is BLANK for planning measures. | [ ] |
-| B10 | Rename visual titles and axis labels that still say "Safety stock", "Stock-out risk" or "Overstock risk" to the new names. | [ ] |
-| B11 | Save the `.pbix`. Keep the old file as a backup copy outside the repository. | [ ] |
+| B1 | Create `Model Scope OK`, `Planning Scope OK`, `Planning Message` (new measures, section "Scope and seed measures"). | [x] 23 Nov 2026 |
+| B2 | Replace `Seeds` with the `IF ( [Model Scope OK] = 1, DISTINCTCOUNT ( fact_forecast[seed] ) )` version. Delete the old `MAX ( 1, ... )` form. | [x] 23 Nov 2026 |
+| B3 | Replace `Actual Sales (scored)`, `Forecast Sales (scored)`, `Forecast Upper 95% (scored)`, `Forecast Lower 95% (scored)` with the `[Planning Scope OK]` versions. Rename `Actual Sales (scored)` to `Recorded sales (scored)` (or keep the name and change the display label). | [x] 23 Nov 2026 |
+| B4 | Replace `Stock-out Risk Days` with `Days Above Upper 95% Bound`; replace `Overstock Risk Days` with `Days Below Lower 95% Bound`. Both use `[Planning Scope OK]` and `[Seeds]`. | [x] 23 Nov 2026 |
+| B5 | Replace `Safety Stock Proxy` with `Forecast Buffer above point forecast` (same formula, new name, `[Planning Scope OK]` guard). | [x] 23 Nov 2026 |
+| B6 | Add `[Model Scope OK] = 1` guards to `MAE`, `RMSE`, `MAPE %`, `MASE`, `Interval Coverage %`, `Mean Interval Width`, and the store-average measures, as in the new file. | [x] 23 Nov 2026 |
+| B7 | Replace `Best Model (MASE)` so that `ADDCOLUMNS` uses `CALCULATE ( [MASE (store average)] )`. | [x] 23 Nov 2026 |
+| B8 | On every planning visual, set the Visual-level filter, or the page-level filter, so that a model must be selected. Remove any card or table that shows a planning measure with no model on rows or in a slicer. | [x] 23 Nov 2026 |
+| B9 | Use a matrix with `dim_model[model_label]` on rows for per-model planning values. Confirm the matrix total row is BLANK for planning measures. | [x] 23 Nov 2026 |
+| B10 | Rename visual titles and axis labels that still say "Safety stock", "Stock-out risk" or "Overstock risk" to the new names. | [x] 23 Nov 2026 |
+| B11 | Save the `.pbix`. Keep the old file as a backup copy outside the repository. | [x] 23 Nov 2026 |
 
-## C. Re-test after B1 to B11 (single model, all stores, all origins)
+## C. Re-test after B1 to B11 (23 November 2026)
 
-Compare against `dashboard/data_planning_fix/planning_totals.csv` (one row per model) and `dashboard/data/acceptance_values.json` (accuracy measures).
+**Source of each value is stated.** "DAX query" means the live model was queried with DAX in Power BI Desktop on 23 November 2026. "From PDF" means the value was read from `PowerBI/Dashboard.pdf` (export of 23 November 2026), which shows one forecast origin on the Forecast and Planning pages.
 
-| Check | Expected | Observed (to be filled by the author) | Result |
+### C1. DAX validation of the live model (all 16 dataset and model rows)
+
+The live model was queried with DAX for all 16 dataset and model rows (two datasets, eight models; one dataset and one model at a time, all stores and origins). Every value matched `dashboard/data_planning_fix/planning_totals.csv` (planning measures) and `dashboard/data/acceptance_values.json` (accuracy measures). The M5 and Rossmann rows other than the example below are in those two files; no value differed.
+
+| Check | Expected (planning_totals.csv / acceptance_values.json) | Observed | Source | Result |
+|---|---|---|---|---|
+| M5, Hybrid-Z: Forecast Sales (scored) | 15,346,343.45 | 15,346,343.45 | DAX query | match |
+| M5, Hybrid-Z: Days Above Upper 95% Bound | 159.6 | 159.6 | DAX query | match |
+| M5, Hybrid-Z: Days Below Lower 95% Bound | 64.8 | 64.8 | DAX query | match |
+| All 16 dataset and model rows: planning measures and accuracy measures | per row in the two files | equal to the files | DAX query | match |
+| All models selected: planning measures | blank | blank | DAX query | match |
+| All models selected: pooled MASE | blank | blank | DAX query | match |
+
+Not recorded in this re-test: the case of exactly two models selected, and the blank total row of a matrix with models on rows.
+
+### C2. Values read from the PDF (M5, one forecast origin: origin 1 of 14, 27 April 2015, 28 days)
+
+These are values for one origin, not for the full test period. The full-test totals are the DAX values in C1.
+
+| Page | Selection | Value | Source |
 |---|---|---|---|
-| M5, hyb_z: Forecast Sales (scored) | 15,346,343.4 (planning_totals.csv) | | |
-| M5, hyb_z: Days Above Upper 95% Bound | 159.6 | | |
-| M5, hyb_z: Days Below Lower 95% Bound | 64.8 | | |
-| M5, ARIMA: Forecast Sales (scored) | 15,329,327.6 | | |
-| M5, ARIMA: Days Above Upper 95% Bound | 163.0 | | |
-| M5, LSTM: Days Above Upper 95% Bound | 358.8 (mean over 5 seeds) | | |
-| M5, two models selected: planning measures | Planning message, no number | | |
-| M5, matrix with models on rows: planning total row | BLANK | | |
-| M5, all models selected: any planning total | BLANK | | |
-| M5, MASE (store average), hyb_z | 0.7458 | | |
-| Rossmann, hyb_ms: Forecast Sales (scored) | 23,255,061.9 | | |
+| Forecast | M5, all stores, Hybrid-Z, origin 1 | MASE 0.746 (seasonal naive 1.196) | from PDF, origin 1 |
+| Forecast | same | Interval coverage 96.9% | from PDF, origin 1 |
+| Forecast | same | MAE 222.1 units per day | from PDF, origin 1 |
+| Forecast | same | Bias -0.7% | from PDF, origin 1 |
+| Models | M5, all models, all origins | Best model Hybrid-Z, store-average MASE 0.746 | from PDF (all origins) |
+| Models | same | Hybrid-D 0.798; ARIMA 0.838; Hybrid-MS 0.847; FFNN 0.864; ETS 1.037 (visible rows) | from PDF (all origins) |
+| Planning | M5, all stores, Hybrid-Z, origin 1 | Forecast sales 1,022,193 units | from PDF, origin 1 |
+| Planning | same | Forecast buffer above point forecast 242,861 (23.8% of forecast sales) | from PDF, origin 1 |
+| Planning | same | Days above upper 95% bound 6.4; days below lower 95% bound 2.4 | from PDF, origin 1 |
+
+The Models page rows for LSTM and seasonal naive are not visible in the static PDF (scrollable visual); they were checked through the DAX query in C1.
 
 ## D. What the old numbers were
 

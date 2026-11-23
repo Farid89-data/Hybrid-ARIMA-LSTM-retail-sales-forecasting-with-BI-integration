@@ -4,13 +4,12 @@ Updated 23 November 2026. Ethics confirmation and the significance wording are d
 
 ## 1. Power BI (audit A06, A08, A31, A07)
 
-The Power BI Modeling tools and screen-control tools were not available in the session, so the `.pbix` is unchanged. Apply by hand:
+Done on 23 November 2026: steps B1 to B11, DAX validation of all 16 rows, new PDF and page images, Chapter 3, Chapter 4 and Appendices E and F updated. Open:
 
-- [ ] Open `PowerBI/Dashboard.pbix` (back up the original first). Apply `docs/PBIX_STATUS.md`, steps B1 to B11, with the DAX exactly as written.
-- [ ] Apply `dashboard/theme.json`. Set the model and origin slicers to single select on the Forecast and Planning pages. Set all text to at least 10 pt.
-- [ ] Validate each measure with DAX queries (or on screen) against `dashboard/data_planning_fix/planning_totals.csv` and `dashboard/data/acceptance_values.json`. Fill in section C of `dashboard/MEASURE_CHECKLIST.md` and state for each value whether it came from a DAX query or from the PDF.
-- [ ] Save the `.pbix`, export a new `PowerBI/Dashboard.pdf` with the same name, re-extract the page images (`outputs/figures/dash_built_*.png`), and update Chapter 4 (decision support) and Appendix F.
-- [ ] Rename "Safety stock proxy", "Stock-out risk days" and "Overstock risk days" in Appendix E (TP-13), Appendix F and Chapter 3 once the new names are in the report.
+- [ ] Keyboard use (A5, A6) and the high-contrast check (A8) still have no recorded result. The colour-vision and greyscale checks (A2, A3) were recorded for the earlier version of the report; repeat them for the Okabe-Ito colour measures if the report is to claim them.
+- [ ] The text-size check (A7) is still recorded as not met in Appendix F (8 and 9 point text in 30 settings); update it if the sizes were changed.
+- [ ] The two-model case and the blank matrix total row were not recorded in the DAX re-test (checklist section C1).
+- [ ] The wireframe of the planning page (`outputs/figures/dash_wireframe_planning.png`) still carries the old names (safety stock proxy, stock-out and overstock risk days); redraw it if the design figures should match.
 
 ## 2. User study and objective 5
 

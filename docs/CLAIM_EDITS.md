@@ -63,3 +63,25 @@ Generic uses of "safety stock" in the sense of inventory policy (not the proxy) 
 
 Appendix A line 12 ("Supervisor approval of the proposal") is correct (the proposal was approved) and is unchanged. Other "approved" wording (proposal, Gate A format and route decisions) is unchanged.
 
+## 6. Dashboard text updated for the 23 November 2026 export
+
+Chapters 3 and 4 and Appendices E and F now describe the new dashboard. Chapter and appendix sources are git-ignored, so they are not in git history. Main body: 11,899 words (limit 11,900); abstract 249.
+
+| Where | Change |
+|---|---|
+| Chapter 3, Dashboard Design | "safety stock proxy" is now "forecast buffer above point forecast", described as a planning aid and not an optimised inventory policy. "stock-out risk days" and "overstock risk days" are now "days above the upper 95% bound" and "days below the lower 95% bound" |
+| Chapter 4, Decision support (RQ4) | New description: the forecast and planning pages show one 28-day origin; the model page covers all origins and names the recursive hybrid best (MASE 0.746); DAX queries of the live model matched the acceptance values for all 16 dataset and model rows. Accessibility sentence: Okabe-Ito colour measures, single-select model and origin slicers (forecast and planning pages), planning measures blank unless one model and one dataset are selected, and the static-PDF limitation. The old sentence "the colour-vision and greyscale checks passed" was removed (those checks were recorded for the earlier palette) |
+| Appendix E | The paragraph on screenshot checks now also records the 23 November 2026 DAX query of the live model. Row TP-13 is rewritten with the new names, the DAX result (M5 Hybrid-Z: 15,346,343.45; 159.6; 64.8) and the note that the earlier all-models screenshot values mixed models |
+| Appendix F, Built dashboard | Rewritten: new figure files (`dashboard_p1_forecast.png`, `dashboard_p2_models.png`, `dashboard_p3_planning.png`), captions with the selection, a description of each page using only the PDF values and the DAX validation values, the one-origin statement, the limitation sentence, updated list of differences, and the corrected export counts (219,520 forecast rows, 840 metric rows, all seeds, planning table of 16 rows; the old text said seed 1, 62,720 and 240) |
+| Appendix F, Design decisions | Palette bullet: colour measures use Okabe-Ito (#0072B2, #009E73, #D55E00, #E69F00, #CC79A7); the report theme still carries the earlier series colours (#1F4E79, #548235, #C55A11, #7030A0) and the earlier colour-vision and greyscale checks have no new record. "Single-dataset guard" became "Guard measures", and a "Slicers" bullet was added |
+| Appendix F, Measures | The DAX listing is replaced by the guarded definitions (Model Scope OK, Planning Scope OK, Seeds, forecast, upper bound, forecast buffer, days above and below, MASE store average, coverage) |
+
+Words removed from the main body to make room (besides the dashboard text):
+
+| File | Removed |
+|---|---|
+| 04_evaluation.md | " Large differences, such as ARIMA against the FFNN, are robust to this; small ones are not." |
+| 05_conclusion.md | " The code, tests and star-schema export form an artefact that can be re-run on the public data." |
+| 05_conclusion.md | " It runs on ordinary laptop hardware without a graphics processor." ("Three features" became "Two features" to match) |
+
+Not changed: the wireframe of the planning page (`dash_wireframe_planning.png`) and its alt text still show the old names; it is a design drawing. Appendix F's font-size bullet and checklist A7 are unchanged because the text-size change is not recorded.

@@ -145,3 +145,11 @@ Rossmann hyb_ms: 0.9400 overall (h1-7 0.9758, h8-14 0.9788, h15-28 0.9011). Full
 - **Power BI:** not applied. The Modeling tools and screen-control tools were not available. See `docs/PBIX_STATUS.md` (update section).
 - `docs/HUMAN_ACTION_ITEMS.md` rewritten without the ethics and significance items and without any mention of attribution lines.
 - The chapter sources under `docbuild/chapters/` are git-ignored, so those edits are not part of the commit.
+
+## 8. Update, 23 November 2026 (dashboard export)
+
+- New `PowerBI/Dashboard.pdf` (three pages, exported 23 November 2026) copied to `reports/PowerBI/Dashboard.pdf`. Page images rendered at 200 dpi (2767 x 1600 px each): `outputs/figures/dashboard_p1_forecast.png`, `dashboard_p2_models.png`, `dashboard_p3_planning.png`. They replace `dash_built_*.png`. The `.pbix` was only read to check its theme and was not copied or committed.
+- Chapter 3, Chapter 4, Appendix E (TP-13) and Appendix F updated; details in `docs/CLAIM_EDITS.md`, section 6.
+- `dashboard/MEASURE_CHECKLIST.md` section C records the DAX validation (all 16 dataset and model rows matched) and the PDF values, each labelled by source. `docs/PBIX_STATUS.md`: B1 to B11 marked done.
+- `README.md` and `scripts/make_readme.py`: new image names, new planning wording, no claim about the colour checks. `scripts/verify_all.py`: new image names; the theme lookup now accepts the numbered theme resource name used by the new `.pbix`. `DECISIONS_LOG.md`: entry D-036.
+- Report rebuilt to `docbuild/build/Dissertation_rebuild_2026-11-23.docx` (git-ignored; `Doc/` not touched). Main body 11,899 words. `verify_all`: the four failures that existed before (P1a, P3a, P3b, P5b) remain; they read the delivered Word file in `Doc/` and the old audit report.

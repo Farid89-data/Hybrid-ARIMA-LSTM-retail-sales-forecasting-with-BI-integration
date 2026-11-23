@@ -165,14 +165,14 @@ def build() -> str:
              '<tr><td align="center">Error by forecast horizon, M5</td><td align="center">Error by forecast horizon, Rossmann</td></tr></table>\n')
     s.append("## Dashboard\n")
     s.append('<table><tr>'
-             '<td><img src="outputs/figures/dash_built_forecast.png" alt="Forecast page: actual and forecast sales with the 95% interval, cards for MASE, coverage, MAE and bias" width="100%"></td>'
-             '<td><img src="outputs/figures/dash_built_models.png" alt="Model page: best model, MASE by model, coverage by model, MASE by horizon and a store by model table" width="100%"></td>'
-             '<td><img src="outputs/figures/dash_built_planning.png" alt="Planning page: forecast sales, safety stock proxy, stock-out and overstock risk days, weekly forecast and bias by store" width="100%"></td></tr>'
+             '<td><img src="outputs/figures/dashboard_p1_forecast.png" alt="Forecast page: actual and forecast sales with the 95% interval, cards for MASE, coverage, MAE and bias" width="100%"></td>'
+             '<td><img src="outputs/figures/dashboard_p2_models.png" alt="Model page: best model, MASE by model, coverage by model, MASE by horizon and a store by model table" width="100%"></td>'
+             '<td><img src="outputs/figures/dashboard_p3_planning.png" alt="Planning page: forecast sales, forecast buffer above the point forecast, days above and below the 95% bound, weekly forecast and bias by store" width="100%"></td></tr>'
              '<tr><td align="center">Forecast</td><td align="center">Models</td><td align="center">Planning</td></tr></table>\n')
-    s.append("The dashboard was designed for accessibility: a palette of blue, green, orange and purple, line styles and markers as well as colour, dark text, alt text on every visual and a logical tab order. "
-             "Measures that sum sales return blank unless one dataset is selected, so that units and turnover are never mixed. "
-             "The functional tests passed, as did the colour-vision and greyscale checks. The Power BI file itself is not in the repository, because it stores the competition data; "
-             "the theme, the measure checklist and the page images are in `dashboard/`, and a PDF export of the three pages is in `reports/PowerBI/Dashboard.pdf`.\n")
+    s.append("The dashboard was designed for accessibility: colour measures in the Okabe-Ito colour-blind-safe palette, line styles and markers as well as colour, dark text, alt text on every visual and a logical tab order. "
+             "Planning totals return blank unless one model and one dataset are selected, so that models, units and turnover are never mixed. "
+             "The functional tests passed, and on 23 November 2026 the live model matched the exported acceptance values and planning totals for all 16 dataset and model rows. The Power BI file itself is not in the repository, because it stores the competition data; "
+             "the theme, the DAX measures and the measure checklist are in `dashboard/`, the page images are in `outputs/figures/`, and a PDF export of the three pages is in `reports/PowerBI/Dashboard.pdf`.\n")
     s.append("## Architecture\n")
     s.append(MERMAID + "\n")
     s.append("| Module | Role |\n|---|---|")
