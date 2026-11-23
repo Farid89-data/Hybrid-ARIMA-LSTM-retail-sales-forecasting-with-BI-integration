@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Project | A Hybrid ARIMA-LSTM Framework for Retail Sales Forecasting with Business Intelligence Integration (COM7014) |
-| Current phase | **Release built (24 November 2026): final Word/PDF in `Doc/`, release sets in `release/`; Farid reviews the four Appendix A sentences and pushes `audit-fixes`** |
+| Current phase | **Release built (24 November 2026): final Word/PDF in `Doc/`, release sets in `release/`; Appendix A approved by Farid Negahbani, 24 Nov 2026; `audit-fixes` pushed** |
 | Last updated | 24 November 2026 |
 
 ## Identity
@@ -45,7 +45,7 @@ Literature through scholarly APIs (OpenAlex, Crossref) with publisher verificati
 
 | Item | Status |
 |---|---|
-| Accessibility checks A2, A3, A5, A6, A8 on the current palette | No recorded result; script in `docs/evaluation/ACCESSIBILITY_TEST_SCRIPT.md` |
+| Accessibility checks A5, A6, A8 (keyboard, high contrast) | No recorded result; need a person in Power BI Desktop (`docs/evaluation/ACCESSIBILITY_TEST_SCRIPT.md`). A1-A3: simulated check by script, 24 Nov 2026 (`docs/evaluation/accessibility_results.md`) |
 | User study | Approved, not conducted (needs real participants) |
 
 ## Open issues for the student
@@ -53,10 +53,10 @@ Literature through scholarly APIs (OpenAlex, Crossref) with publisher verificati
 | # | Issue |
 |---|---|
 | 1 | AI use: the Harvard guide (section 3.7) does not permit AI to write any part of an assignment; the records show extensive AI assistance, which Appendix A declares. The declaration cites section 3.7 and claims no module-team ruling (Farid's decision, 23 November 2026) |
-| 2 | Appendix A: Farid to confirm the four sentences written from the records (his review of the code and of the report text, his responsibility statement, AI use in the proposal) before submission |
+| 2 | Appendix A (A13, A14, A16, A17 and Table A.1): Approved by Farid Negahbani, 24 Nov 2026 |
 | 3 | Word-count policy not supplied; the main body is kept at or under 11,900 words |
 | 4 | Title page: done in the final build; no module-prescribed assessment title was found in `Input\`, so the dissertation title is used; word count 11,900 |
 | 5 | Exception Register for pre-2023 sources not approved: no pre-2023 source is cited (SUS original source pending) |
-| 6 | Accessibility checks on the current palette not yet run |
+| 6 | Accessibility: simulated check by script (24 Nov 2026) found two charts that depend on colour (models page: coverage bars; MASE by days ahead lines); keyboard and high-contrast checks not yet run |
 | 7 | LICENSE and CITATION.cff use Farid Negahbani: confirmed (identity facts, 10 November 2026) |
 | 8 | The repository is public; `docbuild/chapters/` stays git-ignored and the final sources are kept as a hashed archive (`release/chapters_final_2026-11-24.zip`, decision Q9 option c) |
