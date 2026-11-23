@@ -29,7 +29,7 @@ Observed values were read from the exported pages (`Dashboard_screenshots.pdf`, 
 | Forecast sales, risk days (M5, all models selected) | all models | **invalid: not a planning value** | 70,733,426; 1,044.7; 261.7 | **superseded by A06 fix (see section D)** |
 | Mean absolute error, actual sales, forecast sales | one model | per model | not checked | passed (confirmed by the author) |
 
-Interactive tests (slicers, relationships, sort orders, drill-down) and the colour-vision and greyscale checks A2 and A3: passed (confirmed by the author). Keyboard use (A5, A6) and the high-contrast check (A8) have no recorded result. Results for the static checks (A1, A4, A5, A7) are in Appendix F of the report.
+Interactive tests (slicers, relationships, sort orders, drill-down): passed (confirmed by the author). Colour-vision and greyscale checks A2 and A3 on the current palette: partly met (simulated check by script, 24 Nov 2026; `docs/evaluation/accessibility_results.md`); the earlier author confirmation applied to the earlier palette. Keyboard use (A5, A6) and the high-contrast check (A8) have no recorded result. Results for the static checks (A1, A4, A5, A7) are in Appendix F of the report.
 
 ## B. DAX changes applied in Power BI Desktop (23 November 2026)
 

@@ -115,8 +115,8 @@ Expected values come from `data/acceptance_values.json`, which `scripts/export_d
 | TP-11 | MASE (store average) | As TP-07 | Equals `mase_store_average`, which is the report's five-seed test MASE (`<dataset>_test_summary.csv`) | | Passed (confirmed by the author) |
 | TP-12 | Best Model (MASE) | Clear the model slicer | Shows the model with the lowest MASE in the bar chart; the values equal the report's five-seed test MASE | | Passed (confirmed by the author) |
 | TP-13 | Planning cards | One store, one origin | Safety stock proxy equals upper minus forecast summed over the 28 days; with all stores and origins, Stock-out and Overstock Risk Days (mean over the seeds) equal `stockout_risk_days` and `overstock_risk_days` | | Passed (confirmed by the author) |
-| TP-14 | Accessibility | Checklist A1 to A8 | All checks pass | | A2 and A3 passed (confirmed by the author); A5, A6 and A8 have no recorded result |
+| TP-14 | Accessibility | Checklist A1 to A8 | All checks pass | | Not passed. Simulated check by script, 24 Nov 2026: A1 meets WCAG; A2 and A3 partly met (two charts depend on colour); A5, A6 and A8 have no recorded result |
 | TP-15 | Drill-down | On page 3, drill down from a week (`week_start`) to its days and back up | Daily values sum to the weekly value; drilling up restores the weekly view | | Passed (confirmed by the author) |
 | TP-16 | Static review of DAX | Compare each measure in `dax_measures.md` with the Python definition in `src/evaluation.py` and `src/export_powerbi.py` | Same filter (scored days), same formula; differences documented | | Passed (confirmed by the author) |
 
-The author confirms that tests TP-01 to TP-16 passed; the accessibility test TP-14 passed for checks A2 and A3, while A5, A6 and A8 have no recorded result.
+The author confirms that tests TP-01 to TP-16 passed; the accessibility test TP-14 is not passed: a simulated check by script (24 Nov 2026) found A2 and A3 partly met, and A5, A6 and A8 have no recorded result.
