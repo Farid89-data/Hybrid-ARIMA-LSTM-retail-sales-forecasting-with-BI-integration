@@ -33,7 +33,7 @@ def junit_counts() -> dict[str, int]:
 
 
 def _find(path: str, pattern: str) -> list[int]:
-    text = (CHAPTERS / path).read_text(encoding="utf-8")
+    text = (CHAPTERS / path).read_text(encoding="utf-8").replace("{{TEST_COUNT}}", str(junit_counts()["total"]))
     return [int(m) for m in re.findall(pattern, text)]
 
 
