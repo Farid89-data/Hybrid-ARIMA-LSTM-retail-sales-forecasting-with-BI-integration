@@ -1,6 +1,6 @@
 # Decisions for Farid (release preparation, 23 November 2026)
 
-Nothing in this file has been inserted into the dissertation. Answer each numbered question; the final build runs after that.
+**Answered by Farid on 23 November 2026 and applied in the final build of 24 November 2026** (see `release/MANIFEST.md`). Q1: A1-A12 and A15 inserted; A13, A14, A16 and A17 written from the records, for Farid to confirm. Q2: Claude Opus 5.5 and Claude Sonnet 5.5. Q3: section 3.7 sentence. Q4: ethics sentence in Appendix G (no date, signature or reference fields existed). Q5: accepted. Q6: no prescribed title in `Input\`; dissertation title used. Q7: Chapter 4. Q8: none restored. Q9: option (c). Q10: all four URLs resolved. Q11: no results yet. The text below is the question set as asked.
 
 ## Q1. Appendix A: AI-use declaration (C-01, C-02)
 

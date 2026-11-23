@@ -1,18 +1,18 @@
 # Word and PDF release plan (PLAN ONLY, A22 to A25)
 
-Status (23 November 2026): **in progress.** Steps 1, 3 and 6 below are done; the final build (steps 5, 7 to 11) waits for Farid's answers.
+Status (24 November 2026): **built.** Steps 1 to 10 are done; step 11 (push) is Farid's.
 
 | Step | State on 23 November 2026 |
 |---|---|
 | 1 Freeze inputs | Done: backup `Backup/pre_release_2026-11-23.zip` (SHA-256 in `release/MANIFEST.md`); old Word/PDF moved to `Doc/superseded/` |
-| 2 Settle content | Partly: test count, status statements, limitations and accessibility claims updated; Appendix A declaration and the 6 PENDING markers wait for Farid |
+| 2 Settle content | Done: Farid's decisions of 23 November 2026 applied (Appendix A, ethics, Appendix G, cover); 0 PENDING markers |
 | 3 Appendix map | Done in the source: appendices A to I; the source build has 191 REF/PAGEREF fields, all resolve |
 | 4 Statuses and counts | Done: 219,520 forecast rows, 840 metric rows, all seeds; 105 tests from the JUnit file |
-| 5 Word count and title page | Main body 11,900 words; cover text waits for Farid |
+| 5 Word count and title page | Done: main body 11,900 words on the title page; "(Project Proposal)" removed |
 | 6 Source checks | Done: test count consistent; caption layout passes in the build; release gate `docbuild/release_checks.py` added |
-| 7 to 9 Build, Word, PDF, verify | Not run: blocked by step 2 |
-| 10 Index and supersede | Partly: `Doc/superseded/`; release index pending |
-| 11 Promote to `Doc/` | Farid's decision after review |
+| 7 to 9 Build, Word, PDF, verify | Done: `build_docx.py --final`, 129 pages, 891 fields, 0 field errors, release gate passed; every page rendered and inspected; appendix sub-headings now numbered B.1, D.3 and so on |
+| 10 Index and supersede | Done: `Doc/superseded/`; `release/MANIFEST.md` with hashes |
+| 11 Promote to `Doc/` and push | Final files are in `Doc/`; Farid reviews and pushes `audit-fixes` |
 
 Original status line (17 November 2026): plan only, nothing built.
 

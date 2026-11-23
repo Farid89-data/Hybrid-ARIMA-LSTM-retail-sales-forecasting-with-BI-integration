@@ -49,3 +49,6 @@ docbuild/build/
 
 # Private submission set: holds the .pbix (Kaggle-derived data) and the full documents; never committed (M-08)
 release/private_submission/
+
+# Public release set: the dissertation text stays out of the public repository until marking is finished (Q9, D-034)
+release/public/Dissertation_*.pdf
