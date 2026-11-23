@@ -2,7 +2,7 @@
 
 28-day store-level sales forecasts with calibrated prediction intervals, delivered to a Power BI planning dashboard.
 
-[![tests](https://github.com/Farid89-data/Hybrid-ARIMA-LSTM-retail-sales-forecasting-with-BI-integration/actions/workflows/ci.yml/badge.svg)](https://github.com/Farid89-data/Hybrid-ARIMA-LSTM-retail-sales-forecasting-with-BI-integration/actions/workflows/ci.yml) ![unit tests](https://img.shields.io/badge/unit%20tests-71%20passed-brightgreen) ![Python](https://img.shields.io/badge/python-3.13-blue) ![Licence](https://img.shields.io/badge/licence-MIT-lightgrey) [![Kaggle dataset](https://img.shields.io/badge/Kaggle-derived%20results-20BEFF)](https://www.kaggle.com/datasets/frd894563524452/retail-sales-forecasts-hybrid-arima-lstm-results) ![Dissertation](https://img.shields.io/badge/dissertation-on%20request-lightgrey)
+[![tests](https://github.com/Farid89-data/Hybrid-ARIMA-LSTM-retail-sales-forecasting-with-BI-integration/actions/workflows/ci.yml/badge.svg)](https://github.com/Farid89-data/Hybrid-ARIMA-LSTM-retail-sales-forecasting-with-BI-integration/actions/workflows/ci.yml) ![unit tests](https://img.shields.io/badge/unit%20tests-105%20passed-brightgreen) ![Python](https://img.shields.io/badge/python-3.13-blue) ![Licence](https://img.shields.io/badge/licence-MIT-lightgrey) [![Kaggle dataset](https://img.shields.io/badge/Kaggle-derived%20results-20BEFF)](https://www.kaggle.com/datasets/frd894563524452/retail-sales-forecasts-hybrid-arima-lstm-results) ![Dissertation](https://img.shields.io/badge/dissertation-on%20request-lightgrey)
 
 ## Results at a glance
 
@@ -37,7 +37,7 @@ Test period, 28-day horizon, rolling origins. MASE is the mean absolute scaled e
 
 <table><tr><td><img src="outputs/figures/dashboard_p1_forecast.png" alt="Forecast page: actual and forecast sales with the 95% interval, cards for MASE, coverage, MAE and bias" width="100%"></td><td><img src="outputs/figures/dashboard_p2_models.png" alt="Model page: best model, MASE by model, coverage by model, MASE by horizon and a store by model table" width="100%"></td><td><img src="outputs/figures/dashboard_p3_planning.png" alt="Planning page: forecast sales, forecast buffer above the point forecast, days above and below the 95% bound, weekly forecast and bias by store" width="100%"></td></tr><tr><td align="center">Forecast</td><td align="center">Models</td><td align="center">Planning</td></tr></table>
 
-The dashboard was designed for accessibility: colour measures in the Okabe-Ito colour-blind-safe palette, line styles and markers as well as colour, dark text, alt text on every visual and a logical tab order. Planning totals return blank unless one model and one dataset are selected, so that models, units and turnover are never mixed. The functional tests passed, and on 23 November 2026 the live model matched the exported acceptance values and planning totals for all 16 dataset and model rows. The Power BI file itself is not in the repository, because it stores the competition data; the theme, the DAX measures and the measure checklist are in `dashboard/`, the page images are in `outputs/figures/`, and a PDF export of the three pages is in `reports/PowerBI/Dashboard.pdf`.
+The dashboard was designed for accessibility: colour measures in the Okabe-Ito colour-blind-safe palette, line styles and markers as well as colour, dark text, alt text on every visual and a logical tab order. Planning totals return blank unless one model and one dataset are selected, so that models, units and turnover are never mixed. The functional tests passed, and on 23 November 2026 the live model matched the exported acceptance values and planning totals for all 16 dataset and model rows. The keyboard, high-contrast, colour-vision and greyscale checks have no recorded result for the current palette (test script: `docs/evaluation/ACCESSIBILITY_TEST_SCRIPT.md`). The Power BI file itself is not in the repository, because it stores the competition data; the theme, the DAX measures and the measure checklist are in `dashboard/`, the page images are in `outputs/figures/`, and a PDF export of the three pages is in `reports/PowerBI/Dashboard.pdf`.
 
 ## Architecture
 
@@ -53,6 +53,7 @@ flowchart LR
 
 | Module | Role |
 |---|---|
+| `src/cache_manifest.py` | Manifest-based cache validity (POST-AUDIT, audit A16 / A34) |
 | `src/config.py` | Central configuration: paths, experimental constants and dataset settings |
 | `src/data_loader.py` | Loading the raw Kaggle files into a common daily panel structure |
 | `src/evaluation.py` | Forecast accuracy and interval metrics |
@@ -62,6 +63,7 @@ flowchart LR
 | `src/hybrid_model.py` | Hybrid ARIMA-LSTM: residual preparation, network inputs and forecast combination |
 | `src/neural_networks.py` | Feed-forward and LSTM forecasters (Keras 3 / TensorFlow) |
 | `src/preprocessing.py` | Chronological splitting, missing-value handling and scaling |
+| `src/sensitivity_origin.py` | POST-AUDIT EXPLORATORY sensitivity analyses on the existing saved forecasts (audit A10, A11, A09) |
 | `src/statistical_models.py` | Statistical benchmarks: seasonal naive, (S)ARIMA(X) and ETS |
 | `src/statistical_tests.py` | Diebold-Mariano test of equal predictive accuracy with the Harvey-Leybourne-Newbold correction |
 | `src/tuning_cleanup.py` | Clean-up of interrupted Optuna trials (D-029) |
@@ -77,7 +79,7 @@ flowchart LR
 ## Engineering highlights
 
 - Leakage-safe rolling-origin evaluation: scalers, ARIMA and ETS parameters and network weights use only data before each cut-off; `tests/test_leakage.py` perturbs future data and checks that training inputs do not change.
-- 71 automated tests (pytest) and a continuous-integration workflow (`.github/workflows/ci.yml`).
+- 105 automated tests (pytest) and a continuous-integration workflow (`.github/workflows/ci.yml`).
 - Checkpointed, resumable and pausable pipeline runner with a memory guard and parallel lanes (`scripts/run_chunks.py`, `Resume-Pipeline.bat`, `Pause-Pipeline.bat`, `Status-Pipeline.bat`).
 - Five seeds for every network, fixed seeds and deterministic TensorFlow operations (`DECISIONS_LOG.md`, D-018).
 - An experiment log with one row per tuning trial and final run (`EXPERIMENT_LOG.csv`) and a decisions log with alternatives and reasons (`DECISIONS_LOG.md`).

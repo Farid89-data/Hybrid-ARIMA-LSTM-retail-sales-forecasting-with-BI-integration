@@ -171,7 +171,7 @@ def build() -> str:
              '<tr><td align="center">Forecast</td><td align="center">Models</td><td align="center">Planning</td></tr></table>\n')
     s.append("The dashboard was designed for accessibility: colour measures in the Okabe-Ito colour-blind-safe palette, line styles and markers as well as colour, dark text, alt text on every visual and a logical tab order. "
              "Planning totals return blank unless one model and one dataset are selected, so that models, units and turnover are never mixed. "
-             "The functional tests passed, and on 23 November 2026 the live model matched the exported acceptance values and planning totals for all 16 dataset and model rows. The Power BI file itself is not in the repository, because it stores the competition data; "
+             "The functional tests passed, and on 23 November 2026 the live model matched the exported acceptance values and planning totals for all 16 dataset and model rows. The keyboard, high-contrast, colour-vision and greyscale checks have no recorded result for the current palette (test script: `docs/evaluation/ACCESSIBILITY_TEST_SCRIPT.md`). The Power BI file itself is not in the repository, because it stores the competition data; "
              "the theme, the DAX measures and the measure checklist are in `dashboard/`, the page images are in `outputs/figures/`, and a PDF export of the three pages is in `reports/PowerBI/Dashboard.pdf`.\n")
     s.append("## Architecture\n")
     s.append(MERMAID + "\n")
