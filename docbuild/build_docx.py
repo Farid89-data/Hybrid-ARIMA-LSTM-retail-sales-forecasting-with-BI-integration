@@ -772,7 +772,9 @@ class Builder:
             raise KeyError(f"Unknown cross-reference {ident}")
         if lab.kind == "sec":
             self._run(p, "Section ", {})
-            add_field(p, f"REF {lab.bookmark} \\r \\h", lab.number)
+            # Appendix sections carry a literal number (D.3); chapter sections use the list number.
+            switch = "\\h" if lab.number[:1].isalpha() else "\\r \\h"
+            add_field(p, f"REF {lab.bookmark} {switch}", lab.number)
         elif lab.kind == "eq":
             add_field(p, f"REF {lab.bookmark} \\h", f"({lab.number})")
         else:
@@ -802,7 +804,10 @@ class Builder:
             self.current_section = b.attrs.get("_num", "")
         if b.attrs.get("appendix") and b.level == 1:
             self.current_section = "App. " + b.attrs.get("letter", "")
-        if b.attrs.get("unnumbered") or b.attrs.get("appendix"):
+        # Appendix sub-headings carry their own number (B.1, D.3.1); Word's list numbering would
+        # continue from Chapter 5 (5.7, 5.8, ...) and disagree with the cross-references.
+        app_num = b.attrs.get("_num", "") if b.level >= 2 and b.attrs.get("_num", "")[:1].isalpha() else ""
+        if b.attrs.get("unnumbered") or b.attrs.get("appendix") or app_num:
             ppr = p._p.get_or_add_pPr()
             numpr = OxmlElement("w:numPr")
             ni = OxmlElement("w:numId")
@@ -821,8 +826,15 @@ class Builder:
             self._run(p, ": ", {})
             self.inline(p, m.group(2))
             return p
+        if app_num:
+            # The bookmark covers the number only, so a cross-reference reads "Section D.3".
+            nbid = self.bm.start(p, self.labels[b.attrs["id"]].bookmark) if "id" in b.attrs else None
+            self._run(p, app_num, {})
+            if nbid is not None:
+                Bookmarks.end(p, nbid)
+            self._run(p, "  ", {})
         bid = None
-        if "id" in b.attrs:
+        if "id" in b.attrs and not app_num:
             bid = self.bm.start(p, self.labels[b.attrs["id"]].bookmark)
         self.inline(p, b.text)
         if bid:
