@@ -52,3 +52,21 @@ release/private_submission/
 
 # Public release set: the dissertation text stays out of the public repository until marking is finished (Q9, D-034)
 release/public/Dissertation_*.pdf
+
+# Internal working files - not published
+.claude/
+CHANGELOG_audit_remediation.md
+PROJECT_STATE.md
+DECISIONS_LOG.md
+docs/CLAIM_EDITS.md
+docs/HUMAN_ACTION_ITEMS.md
+docs/PBIX_STATUS.md
+docs/RELEASE_PLAN.md
+docs/evaluation/ethics_and_protocol_status.md
+docs/evaluation/scope_change_draft.md
+dashboard/CHANGELOG_planning_fix.md
+dashboard/superseded_pre_audit/
+outputs/state/RESUME.md
+release/*.md
+reports/*.md
+reports/precut/
