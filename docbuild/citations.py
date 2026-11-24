@@ -162,6 +162,14 @@ def reference_runs(entry: Entry) -> list[tuple[str, dict]]:
             detail += f", article {d['number']}"
         runs.append((detail + ". ", {}))
         return runs
+    if typ == "software":
+        # Guide 5.8.3 and 5.8.4 (computer programme, AI): Company, (Year). Title [type]. Version. Place: Publisher.
+        runs.append((title, {"italic": True}))
+        tail = f" [{d.get('genre', 'computer program')}]. "
+        if d.get("version"):
+            tail += f"{d['version']}. "
+        runs.append((tail + (f"{imprint}." if imprint else ""), {}))
+        return runs
     if typ == "chapter":
         runs.append((f"{title}. In: ", {}))
         eds = d.get("editor") or []

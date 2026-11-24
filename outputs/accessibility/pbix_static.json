@@ -1,0 +1,41 @@
+{
+ "file": "..\\PowerBI\\Dashboard_backup_2026-11-24.pbix",
+ "sha256": "72274a875a15f96cd5d4090154db87eb584b9f8e415ed83a04ad48cb62703bbd",
+ "visuals": 77,
+ "alt_text": 77,
+ "tab_order": 77,
+ "font_settings": 108,
+ "min_pt": 9.0,
+ "by_size": {
+  "9.0": 19,
+  "10.0": 42,
+  "10.5": 1,
+  "12.0": 14,
+  "14.0": 22,
+  "24.0": 1,
+  "26.0": 8,
+  "28.0": 1
+ },
+ "below_10": [
+  "forecast_card_bias_sub",
+  "forecast_card_cov_sub",
+  "forecast_card_mae_sub",
+  "forecast_card_mase_sub",
+  "forecast_footer",
+  "forecast_header",
+  "models_bar",
+  "models_card_best_sub",
+  "models_coverage",
+  "models_footer",
+  "models_header",
+  "models_horizon",
+  "plan_card_overstock_sub",
+  "plan_card_safety_sub",
+  "plan_card_sales_sub",
+  "plan_card_stockout_sub",
+  "planning_footer",
+  "planning_header"
+ ],
+ "n_below_10": 19,
+ "n_below_12": 62
+}

@@ -28,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import optuna  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from src import config, experiment, tuning_cleanup, utils  # noqa: E402
+from src import cache_manifest, config, experiment, tuning_cleanup, utils  # noqa: E402
 from src.evaluation import dataset_summary  # noqa: E402
 
 LOGGER = logging.getLogger("run_neural")
@@ -90,6 +90,19 @@ def tune(prep, arts, kind: str, n_trials: int) -> dict:
     storage = f"sqlite:///{(config.INTERIM_DIR / f'optuna_{prep.name}_{kind}.db').as_posix()}"
     study = optuna.create_study(direction="minimize", sampler=sampler, storage=storage,
                                 study_name=f"{prep.name}-{kind}", load_if_exists=True)
+    # POST-AUDIT (A16): a search stores the manifest it ran under. A search under a different manifest
+    # (data, config, protocol or the neural source modules) must not be resumed silently.
+    digest = cache_manifest.manifest_hash(cache_manifest.build_manifest(prep.name, "neural",
+                                                                        params={"kind": kind, "stage": "tune"}))
+    recorded = study.user_attrs.get("manifest_hash")
+    if recorded is None and not study.trials:
+        study.set_user_attr("manifest_hash", digest)
+    elif recorded is None:
+        LOGGER.warning("%s %s: Optuna study has no manifest (made before POST-AUDIT); resumed unverified",
+                       prep.name, kind)
+    elif recorded != digest:
+        raise RuntimeError(f"{prep.name} {kind}: Optuna study {storage} was created under a different manifest. "
+                           "Move the SQLite file aside or start a new study before resuming.")
     done = sum(t.state == optuna.trial.TrialState.COMPLETE for t in study.trials)
     if done:
         LOGGER.info("%s %s: resuming study with %d completed trials", prep.name, kind, done)
@@ -120,7 +133,10 @@ def final(prep, arts, kind: str, params: dict, seeds) -> None:
     tables = []
     for seed in seeds:
         done_file = config.INTERIM_DIR / f"{prep.name}_{kind}_seed{seed}_test.csv.gz"
-        if done_file.exists():
+        manifest = cache_manifest.build_manifest(prep.name, "neural",
+                                                 params={"kind": kind, "stage": "final", "seed": seed,
+                                                         "best_params": params})
+        if cache_manifest.reusable(done_file, manifest):
             tables.append(pd.read_csv(done_file))
             LOGGER.info("%s %s seed %d: loaded checkpoint", prep.name, kind, seed)
             continue
@@ -129,6 +145,7 @@ def final(prep, arts, kind: str, params: dict, seeds) -> None:
             sys.exit(utils.PAUSE_EXIT_CODE)
         table, info, model = task.train_and_forecast(params, seed=seed)
         table.to_csv(done_file, index=False)
+        cache_manifest.write_sidecar(done_file, manifest)
         tables.append(table)
         model_path = config.MODEL_DIR / f"{prep.name}_{kind}_seed{seed}.keras"
         model.save(model_path)

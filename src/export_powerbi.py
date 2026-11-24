@@ -12,11 +12,16 @@ Tables written to ``dashboard/data`` (CSV, UTF-8, ISO dates):
                     all rows gives the report's five-seed mean (A-F-8)
 * ``acceptance_values.json``  reference totals computed in Python; the dashboard's
                     DAX measures must reproduce them (test plan, Appendix E)
+* ``planning_totals.csv``  POST-AUDIT (A06/A08/A31): planning totals (forecast and actual sales,
+                    95% bounds, safety stock proxy, risk days) with ONE row per dataset and model.
+                    No combined total across models or seed labels is written (see
+                    :func:`planning_totals` and :func:`assert_no_combined_total`).
 """
 
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -28,6 +33,54 @@ MODEL_FAMILY = {
     "snaive": "Benchmark", "arima": "Statistical", "ets": "Statistical", "ffnn": "Neural",
     "lstm": "Neural", "hyb_d": "Hybrid", "hyb_ms": "Hybrid", "hyb_z": "Hybrid",
 }
+# Labels that would mean "all models" or "all seeds". No export may contain them as a model.
+COMBINED_LABELS = frozenset({"all", "all models", "combined", "ensemble", "total", "*"})
+PLANNING_COLUMNS = [
+    "dataset", "model", "n_seeds", "actual_sales_scored", "forecast_sales_scored",
+    "forecast_upper95_scored", "forecast_lower95_scored", "safety_stock_proxy",
+    "stockout_risk_days", "overstock_risk_days",
+]
+
+
+def planning_totals(scored: pd.DataFrame, dataset: str) -> pd.DataFrame:
+    """Planning totals, one row per model (A06, A08, A31).
+
+    Each row sums only that model's scored rows and divides by that model's own number of
+    seeds (1 for the statistical models, 5 for the networks). No row mixes models or seed
+    labels. The old dashboard total divided the sum over all models by the number of seed
+    labels (6), which mixed the models and gave 70,733,426 for M5 forecast sales.
+    """
+    rows = []
+    for model, g in scored.groupby("model"):
+        n_seeds = int(g["seed"].nunique())
+        rows.append({
+            "dataset": dataset,
+            "model": model,
+            "n_seeds": n_seeds,
+            "actual_sales_scored": float(g["actual"].sum() / n_seeds),
+            "forecast_sales_scored": float(g["forecast"].sum() / n_seeds),
+            "forecast_upper95_scored": float(g["upper"].sum() / n_seeds),
+            "forecast_lower95_scored": float(g["lower"].sum() / n_seeds),
+            "safety_stock_proxy": float((g["upper"].sum() - g["forecast"].sum()) / n_seeds),
+            "stockout_risk_days": float((g["actual"] > g["upper"]).sum() / n_seeds),
+            "overstock_risk_days": float((g["actual"] < g["lower"]).sum() / n_seeds),
+        })
+    return pd.DataFrame(rows, columns=PLANNING_COLUMNS)
+
+
+def assert_no_combined_total(frame: pd.DataFrame) -> None:
+    """Raise if a planning table contains a combined row or repeats a model within a dataset.
+
+    Each model must appear at most once per dataset. A combined label such as ``all models``
+    is rejected even when it appears only once.
+    """
+    models = frame["model"].astype(str).str.strip().str.lower()
+    bad = sorted(set(models) & COMBINED_LABELS)
+    if bad:
+        raise ValueError(f"combined planning total found: model label(s) {bad}")
+    dupes = frame.assign(_m=models).duplicated(subset=["dataset", "_m"], keep=False)
+    if dupes.any():
+        raise ValueError("planning table has more than one row for a dataset and model")
 
 
 def build_dim_date(dates: pd.Series) -> pd.DataFrame:
@@ -91,10 +144,16 @@ def check_against_report(values: dict, name: str, tol: float = 1e-6) -> None:
                              f"differs from the report's {report:.6f}")
 
 
-def export() -> dict:
-    DASH_DIR.mkdir(parents=True, exist_ok=True)
+def export(out_dir: Path | None = None) -> dict:
+    """Write the star schema to ``out_dir`` (default ``dashboard/data``, overwritten).
+
+    The post-audit re-run writes to a new folder so the existing dashboard tables stay unchanged.
+    """
+    out_dir = Path(out_dir) if out_dir is not None else DASH_DIR
+    out_dir.mkdir(parents=True, exist_ok=True)
     dates, series, actuals, forecasts, metrics = [], [], [], [], []
     acceptance = {}
+    planning = []
     for name in ("m5", "rossmann"):
         prep = experiment.prepare(name)
         panel, plan = prep.panel, prep.plan
@@ -127,6 +186,7 @@ def export() -> dict:
         scored = test[test["scored"] == 1]
         acceptance[label] = acceptance_values(scored)
         check_against_report(acceptance[label], name)
+        planning.append(planning_totals(scored, label))
     dim_date = build_dim_date(pd.concat(dates)["date"])
     dim_model = pd.DataFrame({
         "model": list(experiment.MODEL_LABELS),
@@ -141,7 +201,10 @@ def export() -> dict:
         "fact_forecast": pd.concat(forecasts, ignore_index=True),
         "fact_metrics": pd.concat(metrics, ignore_index=True),
     }
+    planning_table = pd.concat(planning, ignore_index=True)
+    assert_no_combined_total(planning_table)
+    outputs["planning_totals"] = planning_table
     for table, frame in outputs.items():
-        frame.to_csv(DASH_DIR / f"{table}.csv", index=False, date_format="%Y-%m-%d")
-    (DASH_DIR / "acceptance_values.json").write_text(json.dumps(acceptance, indent=2), encoding="utf-8")
+        frame.to_csv(out_dir / f"{table}.csv", index=False, date_format="%Y-%m-%d")
+    (out_dir / "acceptance_values.json").write_text(json.dumps(acceptance, indent=2), encoding="utf-8")
     return {t: len(f) for t, f in outputs.items()}

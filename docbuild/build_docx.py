@@ -772,7 +772,9 @@ class Builder:
             raise KeyError(f"Unknown cross-reference {ident}")
         if lab.kind == "sec":
             self._run(p, "Section ", {})
-            add_field(p, f"REF {lab.bookmark} \\r \\h", lab.number)
+            # Appendix sections carry a literal number (D.3); chapter sections use the list number.
+            switch = "\\h" if lab.number[:1].isalpha() else "\\r \\h"
+            add_field(p, f"REF {lab.bookmark} {switch}", lab.number)
         elif lab.kind == "eq":
             add_field(p, f"REF {lab.bookmark} \\h", f"({lab.number})")
         else:
@@ -802,7 +804,10 @@ class Builder:
             self.current_section = b.attrs.get("_num", "")
         if b.attrs.get("appendix") and b.level == 1:
             self.current_section = "App. " + b.attrs.get("letter", "")
-        if b.attrs.get("unnumbered") or b.attrs.get("appendix"):
+        # Appendix sub-headings carry their own number (B.1, D.3.1); Word's list numbering would
+        # continue from Chapter 5 (5.7, 5.8, ...) and disagree with the cross-references.
+        app_num = b.attrs.get("_num", "") if b.level >= 2 and b.attrs.get("_num", "")[:1].isalpha() else ""
+        if b.attrs.get("unnumbered") or b.attrs.get("appendix") or app_num:
             ppr = p._p.get_or_add_pPr()
             numpr = OxmlElement("w:numPr")
             ni = OxmlElement("w:numId")
@@ -821,8 +826,15 @@ class Builder:
             self._run(p, ": ", {})
             self.inline(p, m.group(2))
             return p
+        if app_num:
+            # The bookmark covers the number only, so a cross-reference reads "Section D.3".
+            nbid = self.bm.start(p, self.labels[b.attrs["id"]].bookmark) if "id" in b.attrs else None
+            self._run(p, app_num, {})
+            if nbid is not None:
+                Bookmarks.end(p, nbid)
+            self._run(p, "  ", {})
         bid = None
-        if "id" in b.attrs:
+        if "id" in b.attrs and not app_num:
             bid = self.bm.start(p, self.labels[b.attrs["id"]].bookmark)
         self.inline(p, b.text)
         if bid:
@@ -1207,6 +1219,27 @@ SUBJECT_KEYWORDS = "ARIMA; LSTM; hybrid forecasting; retail sales; Power BI"
 _BANNED_CORE = ("jshort", "frd ngb")
 
 
+# Alt text for the template's title-page labels, which are images of text (M-05).
+TITLE_PAGE_ALT = (
+    "Awarding Body:", "Programme Name:", "Module Name (and Part if applicable):", "Assessment Title:",
+    "Student Number:", "Tutor Name:", "Word Count:",
+    "Please refer to the Word Count Policy on your Module Page for guidance",
+)
+
+
+def label_title_page_images(document) -> int:
+    """Give every drawing without a description its title-page label; fail if the count is unexpected."""
+    wp = "{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}docPr"
+    bare = [d for d in document.element.body.iter(wp) if not d.get("descr")]
+    if not bare:
+        return 0
+    if len(bare) != len(TITLE_PAGE_ALT):
+        raise RuntimeError(f"{len(bare)} drawings without alt text; expected the {len(TITLE_PAGE_ALT)} title-page labels")
+    for d, text in zip(bare, TITLE_PAGE_ALT):
+        d.set("descr", text)
+    return len(bare)
+
+
 def _set_core_properties(document, identity: dict) -> None:
     """Set the core properties from the identity; blank inherited values that name someone else."""
     cp = document.core_properties
@@ -1257,7 +1290,9 @@ def load_chapters() -> list[tuple[str, list[Block]]]:
     files = sorted(CHAPTER_DIR.glob("*.md"))
     if not files:
         raise FileNotFoundError(f"No chapter files in {CHAPTER_DIR}")
-    return [(f.stem, parse_markdown(f.read_text(encoding="utf-8"))) for f in files]
+    from check_test_count import junit_counts  # noqa: PLC0415
+    n_tests = str(junit_counts()["total"])  # the test count comes from the JUnit file, never from the text
+    return [(f.stem, parse_markdown(f.read_text(encoding="utf-8").replace("{{TEST_COUNT}}", n_tests))) for f in files]
 
 
 MAIN_PARTS = ("01", "02", "03", "04", "05")
@@ -1321,6 +1356,7 @@ def build(out_path: Path = OUT_DOCX, final: bool = False) -> dict:
     for name, blocks in back:
         b.render(blocks, part=name)
     b.finalise_sections()
+    label_title_page_images(b.doc)
     if final:
         b.finalise_title_page(main_word_count(b.word_counts))
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -1365,6 +1401,14 @@ if __name__ == "__main__":
         if leftovers:
             raise SystemExit(f"Fields not updated: {leftovers}")
         info["fields_updated"] = True
+    if args.final:
+        # Release gate (C-04, H-01): no PENDING, Error!, missing bookmark, unlabelled drawing or proposal text.
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from release_checks import main as release_gate  # noqa: PLC0415
+
+        pdf = Path(info["out"]).with_suffix(".pdf")
+        if release_gate(["release_checks", info["out"]] + ([str(pdf)] if pdf.exists() else [])):
+            raise SystemExit("Release checks failed; see the messages above")
     build_dir = CODE_DIR / "docbuild" / "build"
     build_dir.mkdir(parents=True, exist_ok=True)
     (build_dir / "build_info.json").write_text(json.dumps(info, indent=2), encoding="utf-8")

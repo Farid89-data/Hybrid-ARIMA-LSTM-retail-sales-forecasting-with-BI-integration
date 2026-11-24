@@ -84,15 +84,15 @@ def p1() -> None:
 def pbix_theme() -> list[str]:
     pb = ROOT / "PowerBI" / "Dashboard.pbix"
     with zipfile.ZipFile(pb) as z:
-        name = [n for n in z.namelist() if n.endswith("RegisteredResources/ForecastTheme.json")][0]
+        name = [n for n in z.namelist() if re.search(r"RegisteredResources/ForecastTheme\d*\.json$", n)][0]
         return [c.upper() for c in json.loads(z.read(name))["dataColors"][:4]]
 
 
 def p2() -> None:
     names = ["forecast", "models", "planning"]
-    pngs = [(CODE / "outputs" / "figures" / f"dash_built_{n}.png").exists() for n in names]
+    pngs = [(CODE / "outputs" / "figures" / f"dashboard_p{i}_{n}.png").exists() for i, n in enumerate(names, 1)]
     app = text("90_appendices.md") + text("04_evaluation.md")
-    refd = [f"dash_built_{n}.png" in app for n in names]
+    refd = [f"dashboard_p{i}_{n}.png" in app for i, n in enumerate(names, 1)]
     rec("P2a", all(pngs) and all(refd), f"images {sum(pngs)}/3, referenced {sum(refd)}/3")
     ck = (CODE / "dashboard" / "MEASURE_CHECKLIST.md").read_text(encoding="utf-8")
     rows = [l for l in ck.splitlines() if l.startswith("|") and "Acceptance" not in l and "---" not in l]

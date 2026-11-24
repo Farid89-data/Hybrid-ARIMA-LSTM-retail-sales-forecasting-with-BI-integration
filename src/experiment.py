@@ -25,7 +25,7 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
-from . import config, data_loader
+from . import cache_manifest, config, data_loader
 from . import feature_engineering as fe
 from . import hybrid_model as hm
 from . import preprocessing as pp
@@ -70,7 +70,8 @@ def prepare(name: str, use_cache: bool = True) -> Prepared:
     """Load and prepare a dataset (cached as a pickle in ``outputs/interim``)."""
     config.ensure_output_dirs()
     cache = config.INTERIM_DIR / f"{name}_prepared.pkl"
-    if use_cache and cache.exists():
+    manifest = cache_manifest.build_manifest(name, "prepare")
+    if use_cache and cache_manifest.reusable(cache, manifest):
         with cache.open("rb") as handle:
             return pickle.load(handle)
     panel = data_loader.load_panel(name)
@@ -95,6 +96,7 @@ def prepare(name: str, use_cache: bool = True) -> Prepared:
     )
     with cache.open("wb") as handle:
         pickle.dump(prepared, handle)
+    cache_manifest.write_sidecar(cache, manifest)
     return prepared
 
 
@@ -163,9 +165,10 @@ def run_statistical(prep: Prepared) -> tuple[pd.DataFrame, StatArtifacts]:
     paths_tune = np.full((S, T - H + 1, H), np.nan)
     paths_final = np.full((S, T - H + 1, H), np.nan)
     specs = []
+    manifest = cache_manifest.build_manifest(prep.name, "statistical")
     for s in range(S):
         ckpt = config.INTERIM_DIR / f"{prep.name}_stat_series_{s:02d}.pkl"
-        if ckpt.exists():
+        if cache_manifest.reusable(ckpt, manifest):
             with ckpt.open("rb") as handle:
                 part = pickle.load(handle)
             LOGGER.info("%s %s: loaded checkpoint", prep.name, panel.series_ids[s])
@@ -175,6 +178,7 @@ def run_statistical(prep: Prepared) -> tuple[pd.DataFrame, StatArtifacts]:
             part = _statistical_series(prep, s)
             with ckpt.open("wb") as handle:
                 pickle.dump(part, handle)
+            cache_manifest.write_sidecar(ckpt, manifest)
         frames.extend(part["frames"])
         resid_tune[s], resid_final[s] = part["resid_tune"], part["resid_final"]
         paths_tune[s], paths_final[s] = part["paths_tune"], part["paths_final"]

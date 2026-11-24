@@ -1,0 +1,30 @@
+{
+  "planning_export": {
+    "rows": 16,
+    "datasets": [
+      "M5",
+      "Rossmann"
+    ],
+    "models": [
+      "arima",
+      "ets",
+      "ffnn",
+      "hyb_d",
+      "hyb_ms",
+      "hyb_z",
+      "lstm",
+      "snaive"
+    ],
+    "combined_labels_found": [],
+    "mismatches": [],
+    "result": "PASS"
+  },
+  "exploratory_headers": {
+    "files": 9,
+    "all_marked": true
+  },
+  "existing_outputs": {
+    "files_hashed": 112
+  },
+  "legacy_cache_files": 228
+}
