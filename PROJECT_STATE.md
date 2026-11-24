@@ -57,6 +57,6 @@ Literature through scholarly APIs (OpenAlex, Crossref) with publisher verificati
 | 3 | Word-count policy not supplied; the main body is kept at or under 11,900 words |
 | 4 | Title page: done in the final build; no module-prescribed assessment title was found in `Input\`, so the dissertation title is used; word count 11,900 |
 | 5 | Exception Register for pre-2023 sources not approved: no pre-2023 source is cited (SUS original source pending) |
-| 6 | Accessibility: simulated check by script (24 Nov 2026) found two charts that depend on colour (models page: coverage bars; MASE by days ahead lines); keyboard and high-contrast checks not yet run |
+| 6 | Accessibility: simulated check by script (24 Nov 2026) found one chart that depends partly on colour (MASE by days ahead: two pairs of models share a marker shape); no font below 10 points; keyboard and high-contrast checks not yet run |
 | 7 | LICENSE and CITATION.cff use Farid Negahbani: confirmed (identity facts, 10 November 2026) |
 | 8 | The repository is public; `docbuild/chapters/` stays git-ignored and the final sources are kept as a hashed archive (`release/chapters_final_2026-11-24.zip`, decision Q9 option c) |
