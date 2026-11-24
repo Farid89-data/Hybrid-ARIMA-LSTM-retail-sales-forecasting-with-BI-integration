@@ -64,8 +64,8 @@ GREY_SAMPLE = ("p2_models", (975, 535, 1255, 549))  # inside the "Hybrid-D" grey
 
 # Pairs that tell two categories apart on the pages, with where they do so (from the exported pages).
 SEMANTIC_PAIRS = [
-    ("bluish green #009E73", "orange #E69F00", "Models page, interval coverage by model: within vs outside 2 points of 95%",
-     "value label (percentage) and the 95% reference line"),
+    ("blue #0072B2", "orange #E69F00", "Models page, interval coverage by model: inside vs outside the 93-97% band",
+     "value labels (percentages), the band named in the subtitle and dotted lines at 93% and 97%"),
     ("dark blue #1F4E79", "grey", "Models page, store-average MASE by model: best model vs others",
      "sort order (best at the top) and the value labels"),
     ("reddish purple #CC79A7", "orange #E69F00", "Planning page, bias by store: under- vs over-forecast",
@@ -85,7 +85,9 @@ TEXT_BOXES = [
     ("p1_forecast", "Bias value -0.7% (red)", (2382, 823, 2566, 899), "large"),
     ("p1_forecast", "Card note 'Seasonal naive 1.196'", (1923, 588, 2151, 616), "normal"),
     ("p1_forecast", "Daily detail cell on light green", (2462, 1252, 2498, 1287), "normal"),
-    ("p1_forecast", "Footer", (632, 1496, 2133, 1526), "normal"),
+    ("p1_forecast", "Coverage card note '(target band 93-97%)'", (2359, 606, 2640, 634), "normal"),
+    ("p1_forecast", "Footer", (550, 1496, 2215, 1526), "normal"),
+    ("p2_models", "Coverage chart subtitle", (127, 1014, 603, 1042), "normal"),
     ("p2_models", "Card title BEST MODEL (dark blue)", (210, 355, 592, 394), "large"),
     ("p2_models", "Metric button MASE (white on dark grey)", (242, 740, 311, 768), "normal"),
     ("p2_models", "Bar value label (grey)", (1273, 477, 1335, 505), "normal"),
@@ -100,36 +102,42 @@ TEXT_BOXES = [
 
 
 # Notes from looking at the simulated images (outputs/accessibility/), recorded by the reviewer of the run.
+# Report of 24 November 2026 (coverage bars blue/orange with dotted 93% and 97% lines; line styles and markers).
 INSPECTION = [
-    "Models page, interval coverage by model: within or outside 2 points of the 95% target is shown by bar colour "
-    "only (green or orange). Under protanopia and deuteranopia the two colours stay apart (17.9 and 26.5); in "
-    "greyscale they look alike (10.7). The percentages are labelled, so the status can be worked out from the values. "
-    "**Meaning depends on colour alone.**",
-    "Models page, MASE by days ahead: several lines are dotted or dashed, but some lines share a solid style and differ "
-    "only by colour; in greyscale and under deuteranopia (orange LSTM and green Hybrid-D look olive) they cannot be "
-    "told apart. **Meaning depends on colour alone for those lines.** The theme series colours of this chart "
-    "(#548235, #C55A11, #7030A0 and greys) are not in the palette table above.",
+    "Models page, interval coverage by model: inside or outside the 93-97% band is shown by bar colour (blue or "
+    "orange), and also by the printed percentages, the band named in the subtitle and dotted lines at 93% and 97%. "
+    "Blue and orange stay apart under every simulation (22.2 or more). The two dotted lines sit close together at "
+    "this scale. Meaning does not depend on colour alone.",
+    "Models page, MASE by days ahead: every model has its own combination of line style and marker, but FFNN and "
+    "Hybrid-MS both use a triangle and seasonal naive and Hybrid-Z both use a circle (they differ by line style: "
+    "dotted against solid). The legend shows markers only, so in greyscale the FFNN and Hybrid-MS legend entries look "
+    "the same, and the Hybrid-Z entry is behind the legend's scroll arrow. **Matching those lines to the legend "
+    "depends partly on colour.**",
     "Planning page, bias by store: reddish purple and orange differ by 7.8 in greyscale, but under- and over-forecast "
-    "are also shown by the bar direction left or right of 0, so meaning does not depend on colour alone. The subtitle "
-    "names the colours (purple, orange).",
+    "are also shown by the bar direction left or right of 0, so meaning does not depend on colour alone.",
     "Forecast page: points outside the band are dots, the forecast is dashed and the actual is solid, so the chart "
-    "survives every simulation. The daily-detail table shows 1 or 0 in the 'Inside' column as well as the cell colour.",
+    "survives every simulation. The daily-detail table shows 1 or 0 in the 'Inside' column as well as the cell "
+    "colour. The coverage card note now reads '(target band 93-97%)'.",
     "Cards on all pages: the accent bars change colour under every simulation, but every card has a text title, so no "
-    "meaning is lost. The coverage card note says 'green within 2 points', which a reader with a colour-vision "
-    "deficiency may not be able to check by colour; the value is printed.",
+    "meaning is lost.",
 ]
 
 CHECKLIST = [
     ("A1 Text contrast", "Simulated check by script: WCAG 2.1 ratio of sampled text colours",
-     "Meets WCAG 2.1: 20 of 20 samples; normal text 6.2:1 to 13.9:1; orange card titles 4.4:1, below 4.5:1 but above 3:1 for large bold text"),
+     "Meets WCAG 2.1: 22 of 22 samples; normal text 6.2:1 to 13.9:1; orange card titles 4.4:1, below 4.5:1 but above 3:1 for large bold text"),
     ("A2 Readable in greyscale and under colour-vision deficiency",
      "Simulated check by script: Machado et al. (2009) deuteranopia, protanopia, tritanopia; greyscale; CIEDE2000",
-     "Partly met: colour-vision simulations keep every meaningful pair at 10.9 or more; in greyscale the bias bars "
-     "differ by 7.8 (direction also differs) and the coverage bars look alike (10.7)"),
+     "Partly met: colour-vision simulations keep every meaningful pair at 10.9 or more; in greyscale the coverage "
+     "bars differ by 22.2 and the bias bars by 7.8 (direction also differs); the FFNN and Hybrid-MS legend entries "
+     "look the same in greyscale"),
     ("A3 No information by colour alone", "Inspection of the simulated pages",
-     "Partly met: coverage bars (models page) and some solid model lines (MASE by days ahead) carry meaning by colour only"),
-    ("A5 Tab order", "Needs a person in Power BI Desktop", "No recorded result"),
+     "Partly met: coverage bars now have other cues; in MASE by days ahead two pairs of models share a marker shape "
+     "and the legend shows markers only"),
+    ("A4 Alt text", "Static check of the report file by script (`scripts/check_pbix_static.py`)", "Met: 77 of 77 visuals"),
+    ("A5 Tab order", "Needs a person in Power BI Desktop (tab-order values are set for 77 of 77 visuals)", "No recorded result"),
     ("A6 Slicers by keyboard", "Needs a person in Power BI Desktop", "No recorded result"),
+    ("A7 Font sizes", "Static check of the report file by script (`scripts/check_pbix_static.py`)",
+     "Partly met: no setting below 10 pt; 62 of 108 settings at 10 or 10.5 pt (meets 10 pt for axis labels, not 12 pt for text)"),
     ("A8 High-contrast theme", "Needs a person in Power BI Desktop", "No recorded result"),
 ]
 
@@ -311,7 +319,7 @@ def write_report(res: dict) -> None:
         "",
         f"Run: {res['run']}, `scripts/check_colour_vision.py`, on the exported page images "
         "`outputs/figures/dashboard_p1_forecast.png`, `dashboard_p2_models.png` and `dashboard_p3_planning.png` "
-        "(export of 23 November 2026). Simulated images: `outputs/accessibility/`.",
+        "(export of 24 November 2026). Simulated images: `outputs/accessibility/`.",
         "",
         "Method: colour-vision deficiency simulated with the matrices of Machado, Oliveira and Fernandes (2009) at "
         "severity 1.0 in linear RGB; greyscale as CIE relative luminance. Colour differences are CIEDE2000; a "

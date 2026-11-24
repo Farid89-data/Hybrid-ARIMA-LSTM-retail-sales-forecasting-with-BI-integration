@@ -4,7 +4,7 @@ For: Farid. Time: about 30 to 40 minutes. File: `PowerBI/Dashboard.pbix` (the ca
 
 Until the results table below is filled in from real checks, the report and the README say that these checks have **no recorded result** for the current palette. Do not change that wording to "passed" without a filled row.
 
-A simulated colour-vision, greyscale and text-contrast check by script was run on 24 November 2026 (`scripts/check_colour_vision.py`, results in `docs/evaluation/accessibility_results.md`). It found two charts that depend on colour. It does not replace the keyboard and high-contrast checks (A5, A6, A8), which still have no recorded result.
+A simulated colour-vision, greyscale and text-contrast check by script was run on 24 November 2026 (`scripts/check_colour_vision.py`, results in `docs/evaluation/accessibility_results.md`). On the report of 24 November 2026 it found one chart that depends partly on colour. It does not replace the keyboard and high-contrast checks (A5, A6, A8), which still have no recorded result.
 
 ## Before you start
 

@@ -45,8 +45,8 @@
    "protanopia": 55.6,
    "tritanopia": 51.4,
    "greyscale": 22.2,
-   "used_for": "",
-   "other_cue": "",
+   "used_for": "Models page, interval coverage by model: inside vs outside the 93-97% band",
+   "other_cue": "value labels (percentages), the band named in the subtitle and dotted lines at 93% and 97%",
    "min": 22.2,
    "flag": false
   },
@@ -110,8 +110,8 @@
    "protanopia": 17.9,
    "tritanopia": 55.5,
    "greyscale": 10.7,
-   "used_for": "Models page, interval coverage by model: within vs outside 2 points of 95%",
-   "other_cue": "value label (percentage) and the 95% reference line",
+   "used_for": "",
+   "other_cue": "",
    "min": 10.7,
    "flag": false
   },
@@ -378,10 +378,30 @@
   },
   {
    "page": "Forecast",
+   "text": "Coverage card note '(target band 93-97%)'",
+   "fg": "#4A5462",
+   "bg": "#FFFFFF",
+   "ratio": 7.68,
+   "size": "normal",
+   "required": 4.5,
+   "pass": true
+  },
+  {
+   "page": "Forecast",
    "text": "Footer",
    "fg": "#4A5462",
    "bg": "#F2F4F5",
    "ratio": 6.96,
+   "size": "normal",
+   "required": 4.5,
+   "pass": true
+  },
+  {
+   "page": "Models",
+   "text": "Coverage chart subtitle",
+   "fg": "#4A5462",
+   "bg": "#FFFFFF",
+   "ratio": 7.68,
    "size": "normal",
    "required": 4.5,
    "pass": true
