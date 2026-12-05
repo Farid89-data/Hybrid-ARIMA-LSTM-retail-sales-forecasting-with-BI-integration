@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="554" viewBox="0 0 420 554" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>Pipeline architecture: Data checks, then Preprocessing and splits, then Statistical models, then Neural and hybrid models, then Evaluation, then Power BI export, then Report build</title>
+<rect width="420" height="554" rx="8" fill="#ffffff"/>
+<rect x="50" y="10" width="320" height="54" rx="6" fill="#f6f8fa" stroke="#57606a" stroke-width="1.2"/>
+<text x="210" y="33" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Data checks</text>
+<text x="210" y="52" text-anchor="middle" font-size="12" font-family="Consolas, Menlo, monospace" fill="#424a53">scripts/check_raw_data.py</text>
+<path d="M210 64V83" stroke="#57606a" stroke-width="1.5"/><path d="M205 82h10L210 90z" fill="#57606a"/>
+<rect x="50" y="90" width="320" height="54" rx="6" fill="#f6f8fa" stroke="#57606a" stroke-width="1.2"/>
+<text x="210" y="113" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Preprocessing and splits</text>
+<text x="210" y="132" text-anchor="middle" font-size="12" font-family="Consolas, Menlo, monospace" fill="#424a53">src/preprocessing.py</text>
+<path d="M210 144V163" stroke="#57606a" stroke-width="1.5"/><path d="M205 162h10L210 170z" fill="#57606a"/>
+<rect x="50" y="170" width="320" height="54" rx="6" fill="#f6f8fa" stroke="#57606a" stroke-width="1.2"/>
+<text x="210" y="193" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Statistical models</text>
+<text x="210" y="212" text-anchor="middle" font-size="12" font-family="Consolas, Menlo, monospace" fill="#424a53">scripts/run_statistical.py</text>
+<path d="M210 224V243" stroke="#57606a" stroke-width="1.5"/><path d="M205 242h10L210 250z" fill="#57606a"/>
+<rect x="50" y="250" width="320" height="54" rx="6" fill="#f6f8fa" stroke="#57606a" stroke-width="1.2"/>
+<text x="210" y="273" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Neural and hybrid models</text>
+<text x="210" y="292" text-anchor="middle" font-size="12" font-family="Consolas, Menlo, monospace" fill="#424a53">scripts/run_neural.py</text>
+<path d="M210 304V323" stroke="#57606a" stroke-width="1.5"/><path d="M205 322h10L210 330z" fill="#57606a"/>
+<rect x="50" y="330" width="320" height="54" rx="6" fill="#f6f8fa" stroke="#57606a" stroke-width="1.2"/>
+<text x="210" y="353" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Evaluation</text>
+<text x="210" y="372" text-anchor="middle" font-size="12" font-family="Consolas, Menlo, monospace" fill="#424a53">scripts/run_evaluation.py</text>
+<path d="M210 384V403" stroke="#57606a" stroke-width="1.5"/><path d="M205 402h10L210 410z" fill="#57606a"/>
+<rect x="50" y="410" width="320" height="54" rx="6" fill="#f6f8fa" stroke="#57606a" stroke-width="1.2"/>
+<text x="210" y="433" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Power BI export</text>
+<text x="210" y="452" text-anchor="middle" font-size="12" font-family="Consolas, Menlo, monospace" fill="#424a53">scripts/export_dashboard.py</text>
+<path d="M210 464V483" stroke="#57606a" stroke-width="1.5"/><path d="M205 482h10L210 490z" fill="#57606a"/>
+<rect x="50" y="490" width="320" height="54" rx="6" fill="#f6f8fa" stroke="#57606a" stroke-width="1.2"/>
+<text x="210" y="513" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Report build</text>
+<text x="210" y="532" text-anchor="middle" font-size="12" font-family="Consolas, Menlo, monospace" fill="#424a53">docbuild/build_docx.py</text>
+</svg>
