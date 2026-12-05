@@ -73,8 +73,8 @@ The dashboard was designed for accessibility: colour measures in the Okabe-Ito c
 - Leakage-safe rolling-origin evaluation: scalers, ARIMA and ETS parameters and network weights use only data before each cut-off; `tests/test_leakage.py` perturbs future data and checks that training inputs do not change.
 - 105 automated tests (pytest) and a continuous-integration workflow (`.github/workflows/ci.yml`).
 - Checkpointed, resumable and pausable pipeline runner with a memory guard and parallel lanes (`scripts/run_chunks.py`, `Resume-Pipeline.bat`, `Pause-Pipeline.bat`, `Status-Pipeline.bat`).
-- Five seeds for every network, fixed seeds and deterministic TensorFlow operations (`DECISIONS_LOG.md`, D-018).
-- An experiment log with one row per tuning trial and final run (`EXPERIMENT_LOG.csv`) and a decisions log with alternatives and reasons (`DECISIONS_LOG.md`).
+- Five seeds for every network, fixed seeds and deterministic TensorFlow operations.
+- An experiment log with one row per tuning trial and final run (`EXPERIMENT_LOG.csv`).
 - Automated report build with checks that fail the build: caption layout (`docbuild/check_captions.py`), test count (`docbuild/check_test_count.py`) and citations (`docbuild/citation_audit.py`).
 - Total compute for the final experiments: 7.1 hours on one two-core laptop without a graphics processor.
 
@@ -116,7 +116,6 @@ pip install -r requirements.txt
 | `data/` | Instructions for obtaining the Kaggle files and their reference checksums (no raw data) |
 | `outputs/` | Metrics, tables, figures and logs written by the pipeline (forecasts are not tracked) |
 | `reports/` | Verification and clean-up reports |
-| `DECISIONS_LOG.md` | Design decisions with alternatives and reasons |
 | `EXPERIMENT_LOG.csv` | One row per tuning trial and final run |
 
 ## Reproducibility and data policy

@@ -180,8 +180,8 @@ def build() -> str:
         "Leakage-safe rolling-origin evaluation: scalers, ARIMA and ETS parameters and network weights use only data before each cut-off; `tests/test_leakage.py` perturbs future data and checks that training inputs do not change.",
         f"{n_tests} automated tests (pytest) and a continuous-integration workflow (`.github/workflows/ci.yml`).",
         "Checkpointed, resumable and pausable pipeline runner with a memory guard and parallel lanes (`scripts/run_chunks.py`, `Resume-Pipeline.bat`, `Pause-Pipeline.bat`, `Status-Pipeline.bat`).",
-        "Five seeds for every network, fixed seeds and deterministic TensorFlow operations (`DECISIONS_LOG.md`, D-018).",
-        "An experiment log with one row per tuning trial and final run (`EXPERIMENT_LOG.csv`) and a decisions log with alternatives and reasons (`DECISIONS_LOG.md`).",
+        "Five seeds for every network, fixed seeds and deterministic TensorFlow operations.",
+        "An experiment log with one row per tuning trial and final run (`EXPERIMENT_LOG.csv`).",
         "Automated report build with checks that fail the build: caption layout (`docbuild/check_captions.py`), test count (`docbuild/check_test_count.py`) and citations (`docbuild/citation_audit.py`).",
         f"Total compute for the final experiments: {hours:.1f} hours on one two-core laptop without a graphics processor.",
     ]:
