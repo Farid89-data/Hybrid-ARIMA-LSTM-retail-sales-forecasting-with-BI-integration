@@ -41,15 +41,7 @@ The dashboard was designed for accessibility: colour measures in the Okabe-Ito c
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    A["Data checks<br/>scripts/check_raw_data.py"] --> B["Preprocessing and splits<br/>src/preprocessing.py"]
-    B --> C["Statistical models<br/>scripts/run_statistical.py"]
-    C --> D["Neural and hybrid models<br/>scripts/run_neural.py"]
-    D --> E["Evaluation<br/>scripts/run_evaluation.py"]
-    E --> F["Power BI export<br/>scripts/export_dashboard.py"]
-    F --> G["Report build<br/>docbuild/build_docx.py"]
-```
+<p align="center"><img src="outputs/figures/architecture.svg" alt="Pipeline architecture: Data checks, then Preprocessing and splits, then Statistical models, then Neural and hybrid models, then Evaluation, then Power BI export, then Report build" width="420"></p>
 
 | Module | Role |
 |---|---|

@@ -2,7 +2,7 @@
 
 Usage (from ``Code``)::
 
-    python scripts/make_readme.py            # write README.md and check links, images and Mermaid
+    python scripts/make_readme.py            # write README.md and check links and images
     python scripts/make_readme.py --check    # only check that README.md is up to date
 
 Numbers come from ``outputs/metrics/result_facts.json``, ``outputs/tables/*_dm_tests.csv`` and the
@@ -117,15 +117,8 @@ def docstring(path: Path) -> str:
     return d.split("\n")[0].strip().rstrip(".")
 
 
-MERMAID = """```mermaid
-flowchart LR
-    A["Data checks<br/>scripts/check_raw_data.py"] --> B["Preprocessing and splits<br/>src/preprocessing.py"]
-    B --> C["Statistical models<br/>scripts/run_statistical.py"]
-    C --> D["Neural and hybrid models<br/>scripts/run_neural.py"]
-    D --> E["Evaluation<br/>scripts/run_evaluation.py"]
-    E --> F["Power BI export<br/>scripts/export_dashboard.py"]
-    F --> G["Report build<br/>docbuild/build_docx.py"]
-```"""
+ARCHITECTURE = ('<p align="center"><img src="outputs/figures/architecture.svg" '
+                'alt="Pipeline architecture: Data checks, then Preprocessing and splits, then Statistical models, then Neural and hybrid models, then Evaluation, then Power BI export, then Report build" width="420"></p>')
 
 
 def build() -> str:
@@ -174,7 +167,7 @@ def build() -> str:
              "The functional tests passed, and on 23 November 2026 the live model matched the exported acceptance values and planning totals for all 16 dataset and model rows. A simulated colour-vision and greyscale check by script (24 Nov 2026, `docs/evaluation/accessibility_results.md`) found that text contrast meets WCAG and that one chart depends partly on colour (in the MASE-by-days-ahead legend two pairs of models share a marker shape); no font in the report file is below 10 points; the keyboard and high-contrast checks have no recorded result (test script: `docs/evaluation/ACCESSIBILITY_TEST_SCRIPT.md`). The Power BI file itself is not in the repository, because it stores the competition data; "
              "the theme, the DAX measures and the measure checklist are in `dashboard/`, the page images are in `outputs/figures/`, and a PDF export of the three pages is in `reports/PowerBI/Dashboard.pdf`.\n")
     s.append("## Architecture\n")
-    s.append(MERMAID + "\n")
+    s.append(ARCHITECTURE + "\n")
     s.append("| Module | Role |\n|---|---|")
     for p in sorted((CODE / "src").glob("*.py")):
         if p.name != "__init__.py":
@@ -263,17 +256,6 @@ def check(text: str) -> list[str]:
         t = m.group(1)
         if not any(p == t or p.startswith(t.rstrip("/") + "/") for p in present) and not (CODE / t).exists():
             problems.append(f"path in text does not exist: {t}")
-    for blk in re.findall(r"```mermaid\n(.*?)```", text, re.S):
-        lines = [l.strip() for l in blk.strip().splitlines()]
-        if lines[0] != "flowchart LR":
-            problems.append("mermaid: first line must be 'flowchart LR'")
-        ids = set()
-        for l in lines[1:]:
-            if not re.fullmatch(r'[A-Z](?:\["[^"\]]+"\])?(?: --> [A-Z]\["[^"\]]+"\])+', l):
-                problems.append(f"mermaid: bad line {l[:60]}")
-            ids |= set(re.findall(r"\b([A-Z])\[", l))
-        if len(ids) < 2:
-            problems.append("mermaid: fewer than two nodes")
     if re.search(r"[\U0001F300-\U0001FAFF☀-➿]", text):
         problems.append("emoji found")
     return problems
